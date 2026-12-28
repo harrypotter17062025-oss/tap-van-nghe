@@ -11,7 +11,7 @@ description: Quy trình sản xuất video tiết mục trong dự án này (ph�
 - **Nguồn:** chỉ xử lý khi người dùng tự đưa file và yêu cầu rõ trong phiên. File có sẵn trong `01_INPUT/` chưa phải là được phép: không mở, không trích khung hình, không phân tích, không chạy xem thử hay dựng.
 - Không tìm hay tải video, ảnh ở Downloads, Internet hay nơi khác.
 - **Dựng video:** chỉ sau khi người dùng đã xem ảnh xem trước và duyệt.
-- **Bản nháp và thành phẩm:** video dựng ra nằm ở `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (git bỏ qua). `04_OUTPUT/` được git theo dõi, chỉ nhận bản người dùng đã duyệt. Không ghi file thử hay file tạm vào đó. Quyền đưa sản phẩm lên git không cho phép đụng tới nguồn.
+- **Bản nháp và thành phẩm:** video dựng ra nằm ở `03_PREVIEW/02_CAPTURE/BAN_NHAP/`. Thư mục này và `04_OUTPUT/` đều bị git bỏ qua, chia sẻ qua Google Drive. `04_OUTPUT/` chỉ nhận bản người dùng đã duyệt. Không ghi file thử hay file tạm vào đó. Quyền chia sẻ sản phẩm không cho phép đụng tới nguồn.
 - File thử chỉ dùng dữ liệu giả, đặt trong `he-thong/.tam/`; dùng xong chỉ xóa file mình đã tạo.
 - Không dùng dịch vụ hay API trả phí. Không gỡ hoặc cài lại FFmpeg khi chưa được phép.
 - Repo công khai: không commit hay push khi chưa được yêu cầu.

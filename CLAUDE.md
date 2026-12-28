@@ -23,7 +23,7 @@ Mọi phiên và agent phải đọc và tuân theo file này trước khi làm.
 
 - Không xử lý bất kỳ media nào khi người dùng chưa cho phép rõ.
 - `01_INPUT`: người dùng toàn quyền. Không tìm, tải, chọn, đọc, trích khung, chuyển đổi, cắt ghép, xem trước khi chưa được lệnh rõ. Có file ở đó không có nghĩa là được xử lý.
-- `04_OUTPUT`: không bị git chặn. Chỉ sản phẩm đã duyệt mới được đưa lên, thêm từng file theo tên, khi người dùng ra lệnh.
+- `03_PREVIEW`, `04_OUTPUT`: git chặn (trừ `.gitkeep` và mẫu `.toml`), không dùng `git add -f`. Chia sẻ qua Google Drive. Chỉ sản phẩm đã duyệt mới vào `04_OUTPUT`.
 - Kho công khai: không ghi email, tên người, thông tin riêng.
 
 ## Đường dẫn chuẩn

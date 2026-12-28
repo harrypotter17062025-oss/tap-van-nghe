@@ -1,4 +1,4 @@
-# Kho cong khai. Chi san pham da duoc duyet moi duoc commit.
+# Kho cong khai. Khong commit media: 03_PREVIEW va 04_OUTPUT chia se qua Google Drive.
 
 # 1. Chan moi anh/video/nhac/file nen, ke ca khi dat nham cho
 *.mp4
@@ -41,18 +41,19 @@
 *.7z
 *.rar
 
-# 2. Thu muc thanh pham khong bi chan: dong "!" mo khoa moi media o do
-!/04_OUTPUT/**
-
-# 3. File nguon va du lieu xem truoc: chan toan bo, chi giu .gitkeep
+# 2. File nguon, xem truoc, thanh pham: chan toan bo, chi giu .gitkeep va mau .toml
 /01_INPUT/**
 !/01_INPUT/**/
 !/01_INPUT/**/.gitkeep
-/03_PREVIEW/02_CAPTURE/**
-!/03_PREVIEW/02_CAPTURE/**/
-!/03_PREVIEW/02_CAPTURE/**/.gitkeep
+/03_PREVIEW/**
+!/03_PREVIEW/**/
+!/03_PREVIEW/**/.gitkeep
+!/03_PREVIEW/01_TEMPLATE/*.toml
+/04_OUTPUT/**
+!/04_OUTPUT/**/
+!/04_OUTPUT/**/.gitkeep
 
-# 4. File tam, cache, du lieu kiem thu, file may tu sinh
+# 3. File tam, cache, du lieu kiem thu, file may tu sinh
 /he-thong/.tam/
 /he-thong/models/
 # ma xem truoc do dang, chi giu tren may
@@ -70,7 +71,7 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# 5. Bi mat
+# 4. Bi mat
 .env
 .env.*
 *.key

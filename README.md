@@ -43,8 +43,8 @@ Trong `01_INPUT` có nhạc thì video dùng nhạc đó (có nhiều file thì 
 
 Dự án này nằm trên một kho công khai, ai cũng xem được những gì đã đưa lên.
 
-- **File nguồn là của bạn.** Trợ lý AI không tự tìm, tải, mở hay xử lý chúng khi bạn chưa yêu cầu. Chúng không được đưa lên kho, ảnh xem trước và video nháp cũng vậy.
-- **Video hoàn thiện:** file trong `04_OUTPUT` không bị chặn, nên có thể được đưa lên kho. Chỉ chép vào đó bản bạn đã duyệt, và chỉ đưa lên khi bạn ra lệnh.
+- **File nguồn là của bạn.** Trợ lý AI không tự tìm, tải, mở hay xử lý chúng khi bạn chưa yêu cầu. Chúng không được đưa lên kho, ảnh xem trước cũng vậy.
+- **Video nháp và video hoàn thiện** không được đưa lên kho vì nặng. Chúng được chia sẻ qua Google Drive. Chỉ chép vào `04_OUTPUT` bản bạn đã duyệt.
 - **Kịch bản** cũng được đưa lên, nên đừng ghi thông tin riêng vào đó.
 
 ## Cài lần đầu trên máy mới

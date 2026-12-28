@@ -79,11 +79,12 @@ class PrivacyTest(unittest.TestCase):
     def ignored(self, path: str) -> bool:
         return subprocess.run(["git", "check-ignore", "-q", "--no-index", path], cwd=ROOT).returncode == 0
 
-    def test_input_khong_len_git(self):
+    def test_media_khong_len_git(self):
         for path in ("01_INPUT/VIDEO/a.mp4", "01_INPUT/IMAGES/anh.jpg", "01_INPUT/AUDIO/nhac.mp3", "01_INPUT/ghi-chu.txt",
-                     "03_PREVIEW/02_CAPTURE/RUN_001/anime-am/01-a/anh-1.jpg"):
+                     "03_PREVIEW/02_CAPTURE/RUN_001/anime-am/01-a/anh-1.jpg",
+                     "03_PREVIEW/02_CAPTURE/BAN_NHAP/van-nghe.mp4", "04_OUTPUT/van-nghe.mp4"):
             self.assertTrue(self.ignored(path), path)
-        self.assertFalse(self.ignored("04_OUTPUT/van-nghe.mp4"))
+        self.assertFalse(self.ignored("03_PREVIEW/01_TEMPLATE/anime-am.toml"))
 
 
 if __name__ == "__main__":

@@ -324,3 +324,12 @@ Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, kh�
 - **Kiểm thử:** chạy hook trực tiếp: 13 file (10 video, 3 mẫu) khớp blob ở HEAD; chạy lần hai chép 0 file; đích không tồn tại thì chỉ báo, không ghi trạng thái.
 - **Giới hạn:** chưa xác nhận Drive đã tải xong lên mạng. Chưa có ghi nhận link công khai đã bật; việc này người dùng tự làm. Chưa thử với commit có file mới hay file bị xoá.
 - **Task tiếp theo:** dừng, chờ chỉ thị. Bản ghi này đi trong commit chỉ lịch sử ngay sau `8e8c20e`.
+
+## 2026-12-29 02:59 — Git chặn 03_PREVIEW và 04_OUTPUT, chỉ chia sẻ qua Google Drive (Orchestrator)
+
+- **Quyết định (người dùng trực tiếp):** không đưa `03_PREVIEW` và `04_OUTPUT` lên git nữa vì nặng, để qua Google Drive. Thay quy tắc cũ cho phép sản phẩm đã duyệt trong `04_OUTPUT` lên git.
+- **Đã sửa:** `.gitignore` chặn hai thư mục, chỉ giữ `.gitkeep` và `01_TEMPLATE/*.toml` (nhẹ, chương trình cần). Gỡ 10 video `*_cat_mouse.mp4` khỏi git; file trên máy và trong ổ Drive còn nguyên. Cập nhật `CLAUDE.md`, `README.md`, `SKILL.md` của video-production và `PrivacyTest` trong `test_render.py`.
+- **Hook `post-commit` (chỉ trên máy này), thay cách mô tả ở bản ghi trước:** sau mỗi commit chép từ ổ đĩa mọi file mới hoặc đã đổi trong hai thư mục sang Drive, kể cả video nháp chưa duyệt. Bỏ qua `RUN_*` (ảnh trích từ nguồn), file tạm và `.gitkeep`. Vẫn một chiều, không xoá trên Drive.
+- **Kiểm thử:** `git check-ignore` đúng với 10 đường dẫn mẫu; hook chép 13 file và so khớp, chạy lần hai chép 0 file; SHA-256 của 10 video trên máy không đổi. **Chưa chạy bộ test.**
+- **Giới hạn:** 10 video (khoảng 66 MB) vẫn nằm trong lịch sử git từ `36cf222`; không viết lại lịch sử.
+- **Task tiếp theo:** dừng, chờ chỉ thị. Bản ghi này đi cùng commit thay đổi, ngay sau `831c3a2`.
