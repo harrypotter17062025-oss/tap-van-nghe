@@ -289,3 +289,13 @@ Mỗi bản ghi gồm: ngày giờ, phiên, task, file tạo/sửa/di chuyển, 
 - `pyproject.toml` và `uv.lock` vẫn có `pillow` (Execution B ghi là thêm cho phần dở dang đang loại ra).
 - Skill và lịch sử còn trỏ tới `he-thong/xem_truoc/`, thư mục này không có trên kho.
 - Đính chính BACKLOG: `config.py` đã giới hạn video 90 MB (`max_size_mb`), dưới mức 100 MB của GitHub.
+
+## 2026-12-28 21:08 — Execution A (đã commit và push BASE)
+
+- Commit `d6bbb5d46db3e41c26de7e0a5996fd2e5a536d7a`: "chore: establish video recreation base". Cây `0aa629f98c518ddcefbf119a6fca9951b9eaddd0`, đúng cây Reviewer B đạt (Orchestrator chuyển lại).
+- Push thường lên nhánh làm việc của `origin`, không force; sau push, GitHub trùng HEAD.
+- 29 file thêm, 1 sửa, 26 mục xoá; 87684 byte thêm hoặc sửa.
+- Ngoài git: `he-thong/xem_truoc/` (9 file).
+- Không chạy test, không xử lý media.
+
+**Trạng thái:** sau commit ghi mã này, Execution A dừng.
