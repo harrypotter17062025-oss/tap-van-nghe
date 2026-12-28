@@ -1,6 +1,6 @@
 # Kho cong khai. Chi san pham da duoc duyet moi duoc commit.
 
-# 1. Chan moi anh/video/nhac, ke ca khi dat nham cho
+# 1. Chan moi anh/video/nhac/file nen, ke ca khi dat nham cho
 *.mp4
 *.mov
 *.mkv
@@ -32,6 +32,14 @@
 *.ogg
 *.opus
 *.wma
+*.heif
+*.flv
+*.3g2
+*.aiff
+*.amr
+*.zip
+*.7z
+*.rar
 
 # 2. Thu muc thanh pham khong bi chan: dong "!" mo khoa moi media o do
 !/04_OUTPUT/**
@@ -47,6 +55,8 @@
 # 4. File tam, cache, du lieu kiem thu, file may tu sinh
 /he-thong/.tam/
 /he-thong/models/
+# ma xem truoc do dang, chi giu tren may
+/he-thong/xem_truoc/
 .venv/
 __pycache__/
 .pytest_cache/
@@ -65,4 +75,7 @@ desktop.ini
 .env.*
 *.key
 *.pem
+*.pfx
+id_rsa*
+credentials.json
 .claude/settings.local.json

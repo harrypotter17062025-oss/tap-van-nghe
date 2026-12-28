@@ -8,7 +8,6 @@ dependencies = [
     "onnxruntime-directml>=1.24; sys_platform == 'win32'",
     "onnxruntime>=1.24; sys_platform != 'win32'",
     "opencv-python-headless>=4.10",
-    "pillow>=11",
 ]
 
 [tool.uv]

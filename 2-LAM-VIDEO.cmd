@@ -13,4 +13,4 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not defined KHONG_MO start "" "%~dp004_OUTPUT"
+if not defined KHONG_MO start "" "%~dp003_PREVIEW\02_CAPTURE\BAN_NHAP"

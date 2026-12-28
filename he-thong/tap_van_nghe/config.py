@@ -9,9 +9,9 @@ from pathlib import Path
 SYSTEM_DIR = Path(__file__).resolve().parent.parent
 ROOT = SYSTEM_DIR.parent
 INPUT_DIR = ROOT / "01_INPUT"  # gồm VIDEO, IMAGES, AUDIO
-OUTPUT_DIR = ROOT / "04_OUTPUT"
 TEMPLATE_DIR = ROOT / "03_PREVIEW" / "01_TEMPLATE"
 CAPTURE_DIR = ROOT / "03_PREVIEW" / "02_CAPTURE"
+DRAFT_DIR = CAPTURE_DIR / "BAN_NHAP"  # video dựng thử; duyệt rồi mới chép sang 04_OUTPUT
 SCRIPT_FILE = ROOT / "02_KICH_BAN" / "kich-ban.txt"
 WORK_DIR = SYSTEM_DIR / ".tam"
 MODEL_DIR = SYSTEM_DIR / "models"

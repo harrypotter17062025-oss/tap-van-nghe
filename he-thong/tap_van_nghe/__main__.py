@@ -7,7 +7,7 @@ import re
 import sys
 
 from .capture import capture, new_run
-from .config import (DEFAULT_TEMPLATE, INPUT_DIR, OUTPUT_DIR, SCRIPT_FILE, AppError, load_template,
+from .config import (DEFAULT_TEMPLATE, DRAFT_DIR, INPUT_DIR, SCRIPT_FILE, AppError, load_template,
                      template_names)
 from .media import check_tools, find_sources, fit_images_to_music
 from .render import render
@@ -19,7 +19,7 @@ def run() -> None:
     parser = argparse.ArgumentParser(description="Biến video/ảnh trong 01_INPUT thành video hoạt hình.")
     parser.add_argument("viec", choices=("xem-thu", "lam-video"))
     parser.add_argument("--mau", help="tên mẫu trong 03_PREVIEW/01_TEMPLATE; bỏ qua mẫu ghi trong kịch bản")
-    parser.add_argument("--ten", default="van-nghe", help="tên video trong 04_OUTPUT (trùng tên sẽ ghi đè)")
+    parser.add_argument("--ten", default="van-nghe", help="tên video nháp trong 03_PREVIEW/02_CAPTURE/BAN_NHAP (trùng tên sẽ ghi đè)")
     args = parser.parse_args()
     if not re.fullmatch(r"[\w\- ]+", args.ten):
         raise AppError("Tên video chỉ gồm chữ, số, khoảng trắng, gạch ngang và gạch dưới.")
@@ -47,7 +47,8 @@ def run() -> None:
         return
 
     print(f"{len(sources.clips)} đoạn, mẫu {template}, nhạc: {sources.music.name if sources.music else 'tiếng gốc'}")
-    render(sources, load_style(config.style), config, OUTPUT_DIR / f"{args.ten}.mp4")
+    render(sources, load_style(config.style), config, DRAFT_DIR / f"{args.ten}.mp4")
+    print("Đây là bản nháp. Xem ưng ý thì chép sang 04_OUTPUT.")
 
 
 def main() -> int:

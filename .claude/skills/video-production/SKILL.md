@@ -11,7 +11,7 @@ description: Quy trình sản xuất video tiết mục trong dự án này (ph�
 - **Nguồn:** chỉ xử lý khi người dùng tự đưa file và yêu cầu rõ trong phiên. File có sẵn trong `01_INPUT/` chưa phải là được phép: không mở, không trích khung hình, không phân tích, không chạy xem thử hay dựng.
 - Không tìm hay tải video, ảnh ở Downloads, Internet hay nơi khác.
 - **Dựng video:** chỉ sau khi người dùng đã xem ảnh xem trước và duyệt.
-- **`04_OUTPUT/`:** được git theo dõi, chỉ dành cho sản phẩm người dùng duyệt. Không ghi file thử hay file tạm vào đó. Quyền đưa sản phẩm lên git không cho phép đụng tới nguồn.
+- **Bản nháp và thành phẩm:** video dựng ra nằm ở `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (git bỏ qua). `04_OUTPUT/` được git theo dõi, chỉ nhận bản người dùng đã duyệt. Không ghi file thử hay file tạm vào đó. Quyền đưa sản phẩm lên git không cho phép đụng tới nguồn.
 - File thử chỉ dùng dữ liệu giả, đặt trong `he-thong/.tam/`; dùng xong chỉ xóa file mình đã tạo.
 - Không dùng dịch vụ hay API trả phí. Không gỡ hoặc cài lại FFmpeg khi chưa được phép.
 - Repo công khai: không commit hay push khi chưa được yêu cầu.
@@ -24,7 +24,8 @@ description: Quy trình sản xuất video tiết mục trong dự án này (ph�
 | `02_KICH_BAN/kich-ban.txt` | Chọn mẫu, thứ tự, đoạn cắt |
 | `03_PREVIEW/01_TEMPLATE/*.toml` | Mẫu phong cách |
 | `03_PREVIEW/02_CAPTURE/RUN_xxx/` | Ảnh xem trước, mỗi lần chạy một RUN mới |
-| `04_OUTPUT/` | Video thành phẩm |
+| `03_PREVIEW/02_CAPTURE/BAN_NHAP/` | Video dựng thử, chờ duyệt |
+| `04_OUTPUT/` | Video đã duyệt |
 
 ## Kiểm tra máy
 
@@ -45,12 +46,17 @@ Chạy bằng Git Bash. Test tự sinh media giả; ba biến `TMPDIR`, `TEMP`, 
 4. **Quản lý mẫu:** mỗi mẫu là một file `.toml` trong `01_TEMPLATE` với `style` (`hayao`, `shinkai`, `nhanh`), `fps`, `image_seconds`, `fade_seconds`. Không để file `.toml` kiểu khác ở đó. Không để ảnh cắt từ nguồn của người dùng ở đó (git chặn `.jpg`, `.png`, `.webp`, nhưng thư mục này dành cho mẫu).
 5. **Kiểm tra ảnh:** mở xem từng ảnh: đủ số lượng, không đen, không hỏng, đủ nhân vật. Hiện kiểm tra bằng mắt.
 6. **Chờ người dùng duyệt**, rồi ghi mẫu đã chọn vào `kich-ban.txt`.
-7. **Dựng:** `.\2-LAM-VIDEO.cmd --ten <tên-mới>` (trùng tên sẽ ghi đè file cũ).
-8. **Kiểm tra đầu ra:** `ffprobe` để đối chiếu thời lượng và âm thanh, rồi xem lại toàn bộ video.
+7. **Dựng bản nháp:** `.\2-LAM-VIDEO.cmd --ten <tên-mới>` (vào `BAN_NHAP/`, trùng tên sẽ ghi đè bản nháp cũ).
+8. **Kiểm tra bản nháp:** `ffprobe` để đối chiếu thời lượng và âm thanh, rồi xem lại toàn bộ video.
+9. **Chờ người dùng duyệt**, rồi mới chép bản nháp sang `04_OUTPUT/`. Không ghi đè bản đã duyệt nếu chưa được phép.
 
 ## BACKLOG (chưa dùng được, không hứa với người dùng)
 
-- 3–4 phương án **thiết kế** khác nhau cho mỗi đoạn. Ba mẫu hiện có chỉ là bộ lọc phong cách hoạt hình. Mã dở dang, chưa kiểm thử ở `he-thong/xem_truoc/`.
+- 3–4 phương án **thiết kế** khác nhau cho mỗi đoạn. Ba mẫu hiện có chỉ là bộ lọc phong cách hoạt hình. Mã dở dang, chưa kiểm thử ở `he-thong/xem_truoc/`: chỉ có trên máy này (git bỏ qua), cần `pillow` là thư viện dự án không còn khai báo.
 - Thư mục đoạn tên `000-010s`, trang so sánh, chạy lại riêng đoạn lỗi, đo thời gian, dùng lại khung hình đã đọc.
 - Tự động kiểm tra chất lượng ảnh và video.
 - Dựng video theo thiết kế mới.
+- Video vượt `max_size_mb` bị bỏ cả công dựng; cần video thật để chỉnh.
+- Video có điểm ảnh không vuông (SAR): chưa kiểm, cần video thật.
+- Hai file trùng tên ở hai thư mục con: kịch bản chỉ nhận một file, không báo.
+- Luật chặn media phân biệt chữ hoa/thường trên máy không phải Windows.

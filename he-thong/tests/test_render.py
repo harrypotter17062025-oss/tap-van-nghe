@@ -1,4 +1,4 @@
-"""Chạy trong he-thong: uv run python -m unittest discover tests"""
+"""Cách chạy: xem mục "Cách chạy" trong CLAUDE.md ở gốc dự án."""
 
 import subprocess
 import sys

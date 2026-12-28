@@ -39,7 +39,7 @@ Mọi phiên và agent phải đọc và tuân theo file này trước khi làm.
 ## Cách chạy (khi được phép)
 
 - `1-XEM-THU.cmd`: ảnh xem trước vào `03_PREVIEW/02_CAPTURE/RUN_xxx`
-- `2-LAM-VIDEO.cmd`: video vào `04_OUTPUT/van-nghe.mp4` (ghi đè file cùng tên)
+- `2-LAM-VIDEO.cmd`: video nháp vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/van-nghe.mp4` (ghi đè nháp cùng tên). Chỉ chép sang `04_OUTPUT` sau khi người dùng duyệt
 - Test (Git Bash, từ gốc dự án; test tự sinh media giả). File tạm giữ trong dự án:
 
 ```bash

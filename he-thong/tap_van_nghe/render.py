@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import shutil
+import os
 import tempfile
 import time
 from collections.abc import Iterator
@@ -40,7 +40,7 @@ def _faded(frame: np.ndarray, position: int, count: int, fade: int) -> np.ndarra
 def render(sources: Sources, style: Style, config: Config, target: Path) -> None:
     """Dựng trong thư mục tạm riêng; chỉ thay video cũ khi bản mới đã hoàn chỉnh."""
     WORK_DIR.mkdir(exist_ok=True)
-    target.parent.mkdir(exist_ok=True)
+    target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=WORK_DIR) as folder:
         _render(sources, style, config, target, Path(folder))
 
@@ -81,5 +81,10 @@ def _render(sources: Sources, style: Style, config: Config, target: Path, work: 
     size_mb = finished.stat().st_size / 1e6
     if size_mb > config.max_size_mb:
         raise AppError(f"Video nặng {size_mb:.0f}MB, vượt giới hạn {config.max_size_mb:.0f}MB. Hãy cắt ngắn video.")
-    shutil.move(finished, target)
+    try:
+        os.replace(finished, target)  # thay một lần: bản cũ còn nguyên nếu bị ngắt
+    except PermissionError:  # Windows không cho thay file đang mở trong trình phát
+        target = target.with_name(f"{target.stem}-moi{target.suffix}")
+        os.replace(finished, target)
+        print("Bản cũ đang mở nên không ghi đè được, đã lưu sang tên khác.")
     print(f"Xong: {target}  ({sum(durations):.1f} giây, {size_mb:.1f}MB, làm trong {(time.monotonic() - start) / 60:.1f} phút)")

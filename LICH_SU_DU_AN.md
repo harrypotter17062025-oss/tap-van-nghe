@@ -6,6 +6,8 @@
 
 Quy định ghi: bản ghi mới nối vào cuối file. Không sửa, không xoá bản ghi cũ; chỉ tinh gọn khi người dùng yêu cầu và bản gốc còn trong git. Kho công khai: không ghi email, tên người hay thông tin riêng.
 
+Mỗi bản ghi gồm: ngày giờ, phiên, task, file tạo/sửa/di chuyển, kết quả, kiểm thử và bằng chứng, lỗi/giới hạn, quyết định đã được duyệt, task tiếp theo.
+
 ## Trạng thái hiện tại (lúc tinh gọn)
 
 - BASE đã xong, đã commit và push lên nhánh làm việc (`d6bbb5d`, rồi `205a62d`). `main` trên GitHub chưa đổi.
@@ -172,3 +174,22 @@ Phiên tạo ra `zz-mau-thu.mp4`, ảnh capture, `silent.mp4`, `__pycache__`, `.
 **PASS** so với `205a62d`: còn đủ quyết định, SHA, review, ngoại lệ, xoá/khôi phục, NOT_VERIFIED, việc mở. Diff 3 file; nguồn bị chặn, ảnh/video `04_OUTPUT` không bị chặn. Không chạy test.
 
 Ghi chú: (1) Đính chính: kiểm trước commit, B đã đọc `README.md`, `.gitattributes`, `kich-ban.txt`, mã nguồn (`uv.lock` chỉ quét); sau push: PASS. (2) Mất dòng quy định mỗi bản ghi gồm gì. (3) Lúc kiểm chưa file nào stage, khác bản ghi 21:15. (4) Không độc lập với phần B viết.
+
+## 2026-12-28 21:17 — Đã commit và push bản tinh gọn (Execution A)
+
+- **Commit:** `0a537608b934514fc6324d330f9dd947a09ff6e7` "docs: condense project history and align test command", đã push lên nhánh làm việc, không force; GitHub trùng HEAD.
+- **Kết quả:** B PASS cây `0c81a10da44cc4ef5b8dc50a3c523c7de4a5158c`; phần thêm sau đó chỉ là 6 dòng review của B.
+- **Việc mở (B ghi):** bản gọn mất dòng quy định mỗi bản ghi gồm những gì.
+- **Trạng thái:** bản ghi này chưa commit, sẽ đi cùng commit sau.
+
+## 2026-12-28 21:25 — Kiểm toán và sửa lỗi sau BASE (Execution A)
+
+- **Task:** kiểm toán chỉ đọc toàn repo và lịch sử commit, sau đó sửa P1 và các P2 được duyệt. B kiểm toán độc lập (Orchestrator chuyển lại: 8/8 PASS, không P0/P1, 10 mục P2).
+- **Kiểm toán:** không P0; không thấy secrets trong 5 commit; không file lớn hay artifact; không file track nào khớp ignore; hash 2 model khớp mã. A xếp 1 mục P1: video chưa duyệt được ghi thẳng vào `04_OUTPUT`.
+- **Sửa:** video dựng vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/`, duyệt rồi mới chép sang `04_OUTPUT` (`config.py`, `__main__.py`, `2-LAM-VIDEO.cmd`, `README.md`, `SKILL.md`, dòng "Cách chạy" trong `CLAUDE.md`); `render.py` thay file bằng `os.replace`, lưu tên `-moi` nếu bản cũ đang mở; gỡ `pillow` (`pyproject.toml`, `uv.lock`); `.gitignore` chặn thêm `he-thong/xem_truoc/`, một số đuôi media, file nén, `credentials.json`, `id_rsa*`, `*.pfx`; sửa docstring file test; khôi phục dòng quy định nội dung bản ghi.
+- **Kiểm thử:** `uv lock` và `uv lock --check` đạt, chỉ gỡ `pillow`; unittest 4/4 OK, file tạm trong `he-thong/.tam` (đã xoá thư mục rỗng sau khi chạy); `git diff --check` exit 0; `check-ignore` đúng cho các mẫu thử.
+- **NOT_VERIFIED:** chạy thật `1-XEM-THU.cmd` / `2-LAM-VIDEO.cmd` (test không đi qua `__main__.py`); nhánh ghi đè và nhánh file đang mở trong `render.py`.
+- **Backlog:** video vượt dung lượng bị bỏ; SAR (B ghi, cần video thật); trùng tên file ở thư mục con; phân biệt hoa/thường của luật chặn.
+- **Không sửa:** đường dẫn máy trong commit `4d9a210` và email trong commit (phải viết lại lịch sử); nhánh mặc định `main`, rào kỹ thuật chặn đọc nguồn (chờ người dùng).
+- **Người dùng duyệt trực tiếp:** sửa P1 + P2, chạy `uv lock` và unittest sẵn có; commit và push nhánh làm việc chỉ sau khi B PASS; không force push.
+- **Task tiếp theo:** B review cây đã stage. Merge `main` mới được Orchestrator chuyển lại, chờ người dùng xác nhận trực tiếp.
