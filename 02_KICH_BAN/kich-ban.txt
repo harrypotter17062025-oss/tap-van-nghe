@@ -1,0 +1,12 @@
+# KỊCH BẢN VIDEO
+# Dòng bắt đầu bằng dấu # chỉ là ghi chú, máy bỏ qua.
+
+# 1. Chọn mẫu: anime-am, anime-trong hoặc hoat-hinh-nhanh
+mau: anime-am
+
+# 2. Thứ tự các đoạn. Để trống thì máy ghép tất cả file trong 01_INPUT (ảnh trước, rồi video, mỗi loại theo tên).
+#    Cách viết:  tên file | thời gian
+#    Ví dụ (bỏ dấu # ở đầu để dùng):
+# mua.mp4 | 0:10 - 0:45
+# anh-san-khau.jpg | 5
+# mua.mp4 | 1:20 - 2:00

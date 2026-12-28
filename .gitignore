@@ -1,0 +1,68 @@
+# Kho cong khai. Chi san pham da duoc duyet moi duoc commit.
+
+# 1. Chan moi anh/video/nhac, ke ca khi dat nham cho
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.wmv
+*.mts
+*.m2ts
+*.3gp
+*.mpg
+*.mpeg
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.gif
+*.heic
+*.tif
+*.tiff
+*.avif
+*.dng
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.wma
+
+# 2. Thu muc thanh pham khong bi chan: dong "!" mo khoa moi media o do
+!/04_OUTPUT/**
+
+# 3. File nguon va du lieu xem truoc: chan toan bo, chi giu .gitkeep
+/01_INPUT/**
+!/01_INPUT/**/
+!/01_INPUT/**/.gitkeep
+/03_PREVIEW/02_CAPTURE/**
+!/03_PREVIEW/02_CAPTURE/**/
+!/03_PREVIEW/02_CAPTURE/**/.gitkeep
+
+# 4. File tam, cache, du lieu kiem thu, file may tu sinh
+/he-thong/.tam/
+/he-thong/models/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.tmp
+*.tmp.*
+*.part
+*.part.*
+*.log
+Thumbs.db
+desktop.ini
+
+# 5. Bi mat
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json

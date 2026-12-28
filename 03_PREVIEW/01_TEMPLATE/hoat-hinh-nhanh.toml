@@ -1,0 +1,5 @@
+# Hoạt hình viền đậm, làm nhanh nhất
+style = "nhanh"          # hayao, shinkai (dùng AI) hoặc nhanh (không AI)
+fps = 12                 # số hình mỗi giây; tăng thì mượt hơn nhưng làm lâu hơn
+image_seconds = 5.0      # số giây hiện mỗi ảnh
+fade_seconds = 0.4       # số giây mờ dần giữa các đoạn
