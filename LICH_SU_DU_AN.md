@@ -306,3 +306,12 @@ Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, kh�
 - **Phiên prototype:** báo người dùng đã chọn cho phiên đó dừng, không làm gì thêm.
 - **Trạng thái:** 10/10 video vẫn ở `BAN_NHAP` (git bỏ qua), không ghi `04_OUTPUT`. Chỉ commit file này.
 - **Task tiếp theo:** chờ người dùng xem video và báo chỗ cần sửa.
+
+## 2026-12-29 02:50 — Đưa 10 video lên Git, fast-forward main, dọn demo10 (Orchestrator)
+
+- **Người dùng duyệt trực tiếp từng việc:** commit và push lịch sử; fast-forward `main` hai lần; dọn file tạm trong `demo10`; commit 10 video trong `BAN_NHAP` và push; ghi bản này, commit, push, fast-forward `main`. Orchestrator tự chạy các lệnh, không giao Execution.
+- **Commit:** `4f3a0cc` (lịch sử), `36cf222` (10 video `*_cat_mouse.mp4`, 66,4 MB). Cả hai đã lên `quangna5-dev` và `main`, không force push. Blob của 10 video trên `origin/quangna5-dev` khớp file trên máy.
+- **`.gitignore`:** không sửa. `03_PREVIEW/02_CAPTURE` vẫn bị chặn; 10 video được thêm theo tên bằng `git add -f`.
+- **Đã xoá trong `he-thong/.tam/demo10/` (khoảng 570 MB):** ảnh thử, ảnh review, bản render cũ, log, cache của cảnh 05. Giữ mã 10 cảnh, thư viện, venv, repo và bảng kiểm kê. SHA-256 của 10 video không đổi sau khi dọn.
+- **Giới hạn:** chưa render thử lại sau lần dọn này. Chưa có ghi nhận người dùng đã xem video. `04_OUTPUT` vẫn chỉ có `.gitkeep`.
+- **Task tiếp theo:** dừng, chờ chỉ thị. Bản ghi này đi trong commit chỉ lịch sử ngay sau `36cf222`.
