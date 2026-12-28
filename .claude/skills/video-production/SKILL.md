@@ -8,7 +8,7 @@ description: Quy trình sản xuất video tiết mục trong dự án này (ph�
 ## Điều kiện bắt buộc
 
 - **Tuân theo `CLAUDE.md` ở gốc dự án.** Skill này chỉ mô tả quy trình và lệnh, không tự cấp quyền: mở file, chạy lệnh hay test nào cũng phải được người dùng cho phép.
-- **Nguồn:** chỉ xử lý khi người dùng tự đưa file và yêu cầu rõ trong phiên. File có sẵn trong `01_INPUT/` (hoặc `input/` cũ) chưa phải là được phép: không mở, không trích khung hình, không phân tích, không chạy xem thử hay dựng.
+- **Nguồn:** chỉ xử lý khi người dùng tự đưa file và yêu cầu rõ trong phiên. File có sẵn trong `01_INPUT/` chưa phải là được phép: không mở, không trích khung hình, không phân tích, không chạy xem thử hay dựng.
 - Không tìm hay tải video, ảnh ở Downloads, Internet hay nơi khác.
 - **Dựng video:** chỉ sau khi người dùng đã xem ảnh xem trước và duyệt.
 - **`04_OUTPUT/`:** được git theo dõi, chỉ dành cho sản phẩm người dùng duyệt. Không ghi file thử hay file tạm vào đó. Quyền đưa sản phẩm lên git không cho phép đụng tới nguồn.

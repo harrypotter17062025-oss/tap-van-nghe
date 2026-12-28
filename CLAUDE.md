@@ -22,7 +22,7 @@ Mọi phiên và agent phải đọc và tuân theo file này trước khi làm.
 ## Nguồn và thành phẩm
 
 - Không xử lý bất kỳ media nào khi người dùng chưa cho phép rõ.
-- `01_INPUT` (và `input/` cũ): người dùng toàn quyền. Không tìm, tải, chọn, đọc, trích khung, chuyển đổi, cắt ghép, xem trước khi chưa được lệnh rõ. Có file ở đó không có nghĩa là được xử lý.
+- `01_INPUT`: người dùng toàn quyền. Không tìm, tải, chọn, đọc, trích khung, chuyển đổi, cắt ghép, xem trước khi chưa được lệnh rõ. Có file ở đó không có nghĩa là được xử lý.
 - `04_OUTPUT`: không bị git chặn. Chỉ sản phẩm đã duyệt mới được đưa lên, thêm từng file theo tên, khi người dùng ra lệnh.
 - Kho công khai: không ghi email, tên người, thông tin riêng.
 
@@ -40,9 +40,15 @@ Mọi phiên và agent phải đọc và tuân theo file này trước khi làm.
 
 - `1-XEM-THU.cmd`: ảnh xem trước vào `03_PREVIEW/02_CAPTURE/RUN_xxx`
 - `2-LAM-VIDEO.cmd`: video vào `04_OUTPUT/van-nghe.mp4` (ghi đè file cùng tên)
-- Test, chạy trong `he-thong/`: `./.venv/Scripts/python.exe -m unittest discover -s tests` (test tự sinh media giả)
+- Test (Git Bash, từ gốc dự án; test tự sinh media giả). File tạm giữ trong dự án:
+
+```bash
+mkdir -p he-thong/.tam
+cd he-thong && TMPDIR="$(pwd -W)/.tam" TEMP="$(pwd -W)/.tam" TMP="$(pwd -W)/.tam" ./.venv/Scripts/python.exe -m unittest discover -s tests -v
+```
 
 ## Lịch sử và điểm dừng
 
 - Sau mỗi checkpoint, nối cuối `LICH_SU_DU_AN.md`. Không sửa hay xoá bản ghi cũ, không ghi suy đoán thành sự thật.
+- Chỉ tinh gọn lịch sử khi người dùng yêu cầu; bản gốc phải còn trong git.
 - Khi BASE hoàn thành, mọi agent dừng và chờ chỉ thị mới. Không tự chuyển sang làm video hay ảnh xem trước.
