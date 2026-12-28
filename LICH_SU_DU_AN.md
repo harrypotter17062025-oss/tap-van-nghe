@@ -207,3 +207,102 @@ Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, kh�
 - **Backlog:** hai mục P2 của B ở bản ghi trên.
 - **Người dùng duyệt trực tiếp:** commit, push nhánh làm việc sau B PASS; "B PASS thì fast-forward main, không force push".
 - **Task tiếp theo:** không, dừng chờ chỉ thị. Bản ghi này đi trong commit chỉ lịch sử ngay sau `3700da1`, cũng được fast-forward lên `main`.
+
+## 2026-12-28 22:07 — Thử nghiệm 10 công nghệ: điểm khôi phục sau khi máy treo (Execution A)
+
+- **Task:** khảo sát máy và dựng công cụ render cho tối đa 10 video thử nghiệm 5 giây, nội dung tổng hợp bằng code.
+- **Quyết định (người dùng trực tiếp ở phiên Orchestrator, chuyển lại):** thay ý tưởng intro bằng 10 hoạt hình "mèo đuổi chuột"; cho xoá video demo cũ đã rõ nguồn gốc sau khi kiểm kê; chỉ video đạt QA mới vào `BAN_NHAP`; không ghi `04_OUTPUT`; video 06 chờ kiểm giấy phép.
+- **File:** mã, thư viện, cache và frame nằm trong `he-thong/.tam/demo10/` (git bỏ qua). A làm 10, 01, 08, 09, 07; B làm 03, 04, 05, 02.
+- **Đã xoá (A, 21:49, đối chiếu SHA-256 ngay trước khi xoá):** `BAN_NHAP/10_gsap.mp4` (1361757 B), `BAN_NHAP/08_animejs.mp4` (2330789 B), `he-thong/.tam/proto/render/10_gsap_v1_loi.mp4` (1364009 B). Phiên prototype nhận là nơi tạo (Orchestrator chuyển lại). Không khôi phục được; danh sách và mã băm ở `demo10/kiem-ke-video-cu.tsv`.
+- **`he-thong/.tam/proto`:** do phiên prototype tự xoá, không phải A (Orchestrator chuyển lại).
+- **Kết quả:** Chrome 159 headless, WebGL2 (SwiftShader và GTX 1050) và libx264 chạy được với mẫu 30 frame. Chưa có video mèo đuổi chuột nào hoàn thành.
+- **Lỗi/giới hạn:** máy treo và khởi động lại lúc 22:02 (Orchestrator chuyển lại; nhật ký chỉ có Kernel-Power 41). Nguyên nhân chưa rõ. Sau đó thêm ngưỡng dừng khi RAM trống dưới 15%, ưu tiên thấp, giới hạn 8 luồng encode và dọn khoá mồ côi.
+- **Task tiếp theo:** render và QA `10_gsap_cat_mouse.mp4`, rồi các video còn lại.
+
+## 2026-12-28 22:10 — Phiên prototype: khảo sát 10 công nghệ, 2 video đã QA rồi bị thay (Execution P)
+
+- **Task:** khảo sát máy và 10 repo (HyperFrames, OpenMotion, Huashu Art Motion, Huashu Motion, ManimGL, Agentic Animation, React Three Fiber, Anime.js, Motion, GSAP), rồi làm 10 video 5 giây, 1920×1080, 30 fps, H.264, không tiếng, nội dung tổng hợp bằng code.
+- **Quyết định (người dùng trực tiếp, phiên này):** duyệt cài và render "miễn là chỉ ở trong thư mục root", gồm cả thử cô lập 02 và 06. Sau đó "dừng hẳn, để phiên kia làm mèo đuổi chuột, xóa file cũ". Rồi "xóa luôn khóa registry PythonCore rỗng". Cuối cùng "ghi lịch sử vào LICH_SU_DU_AN.md và tiếp tục làm đủ 10 video".
+- **Khảo sát (chỉ đọc):** HEAD `8c5c1eb`, sạch. Xeon E5-2676 v3 12 nhân/24 luồng; RAM 15.9 GB (trống 2.4 GB lúc đo); GTX 1050 2 GB; C: trống 12.1 GB, D: trống 352.8 GB. Python 3.14.5 (hệ thống), 3.12.13 (`.venv`); uv 0.11.14; Node 26.15.0; npm 11.21.3; FFmpeg/FFprobe 9.1; Chrome 159, Edge 159. Đánh giá: 7–10 phải chụp từ trình duyệt; 1, 3, 4, 5 tự ra MP4; 2 (cần Postgres, Redis, S3, cloud MCP) và 6 (AGPL-3.0-only, chỉ hỗ trợ POSIX, pre-release) không nên tích hợp.
+- **File tạo:** `he-thong/.tam/proto/` (242 MB: thư viện npm cục bộ, cache, script, ảnh QA; cache, TEMP, HOME, APPDATA và profile Chrome đều chuyển hướng vào đây). Thư mục `03_PREVIEW/02_CAPTURE/BAN_NHAP/`.
+- **Kết quả:** `10_gsap.mp4` (1361757 B, sha256 `bb7d75dc…`, render 30.6 s) và `08_animejs.mp4` (2330789 B, sha256 `27179c44…`, render 29.9 s). Chụp từng khung bằng puppeteer-core 26.3.0 + Chrome 159, mã hoá ffmpeg libx264.
+- **Kiểm thử:** cả hai video có ffprobe h264 High, yuv420p, 1920×1080, 30/1, 5.000000 s, 150 khung đếm thực tế, 0 luồng âm thanh. Giải mã toàn bộ 0 lỗi. Xem trực tiếp khung đầu, giữa, cuối. ffplay chạy hết, exit 0. Lỗi hình đã sửa trước khi chép vào `BAN_NHAP`: GSAP có viên sáng ở góc khung 0; anime.js có tiêu đề xuống dòng và dấu tiếng Việt bị tách.
+- **Sự cố ngoài root (đã hoàn tác):** gọi `python` trần làm chạy Python install manager của Windows. Nó cài Python 3.15.3 vào LOCALAPPDATA đã chuyển hướng (trong `proto/`), đồng thời tạo `HKCU\Software\Python\PythonCore\3.15` và mục Uninstall `pymanager-pythoncore-3.15-64`. Đã gỡ bằng `pymanager uninstall --yes --by-id pythoncore-3.15-64`; kiểm lại: hai mục đã mất, thư mục Python thật không đổi. Gói MSIX của pymanager không bị cập nhật (thư mục gói tạo ngày 2026-05-07). Khoá `PythonCore` rỗng: kiểm lúc 22:0x thì không còn, không cần xoá.
+- **Đã xoá:** 3 video do A xoá trước (bản ghi 22:07); P kiểm thấy không còn. `he-thong/.tam/proto/` do P xoá lúc 21:51, sau lệnh "dừng hẳn … xóa file cũ" của người dùng.
+- **Ngoại lệ đã khai:** web-fetch README/manifest của 10 repo; `nvidia-smi`; truy vấn registry, Appx, tiến trình (chỉ đọc); ghi 2 ghi chú vào bộ nhớ Claude của dự án (ngoài repo, không có thông tin riêng).
+- **Lỗi/giới hạn:** "phát thử" chỉ là ffplay chạy hết không lỗi, chưa có người xem. Chưa thử 01–07 và 09.
+- **Trạng thái:** không commit. Không sửa file nào git theo dõi, ngoài bản ghi này.
+- **Task tiếp theo:** người dùng bảo "tiếp tục làm đủ 10 video". Bộ mèo đuổi chuột của A và B cũng là 10 công nghệ này, làm trong `demo10/`, và máy vừa treo lúc 22:02. Cần người dùng chọn: P làm phần nào, hay để A và B làm.
+
+## 2026-12-28 22:29 — Bộ mèo đuổi chuột: 10, 01, 03 đã nghiệm thu; 06 BLOCKED (Execution A)
+
+- **Task:** 10 video hoạt hình "mèo đuổi chuột" 5 giây, mỗi công nghệ một video. Theo phân công của Orchestrator, A và B tiếp tục làm.
+- **Đã nghiệm thu, đã chép vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (không ghi đè, SHA-256 sau khi chép khớp):**
+  - `10_gsap_cat_mouse.mp4`, 2672611 B, `975b9a6c617bb62f2a02cefedd592d6e2657f240956667a90d909a1a3f6467ff`. A render, B review PASS.
+  - `01_hyperframes_cat_mouse.mp4`, 4216519 B, `229f47c507a662865022e50433a54e2fbdbf69e75a5cda0648c38726b41fa34b`. A render, B review PASS.
+  - `03_huashu_art_motion_cat_mouse.mp4`, 20689321 B, `2e101da5c9149c58cec6fd3ad88b3adf545b2f9c94b65a22600d9f4c2ea35db2`. B render, A review PASS (bản trước bị trả lại vì chuột đè mặt mèo).
+- **Kiểm thử:** cả ba h264, yuv420p, 1920×1080, 30 fps, 150 frame, 5.000000 s, giải mã không lỗi; có xem frame liên tiếp. Chưa có ghi nhận người dùng tự xem.
+- **06 Agentic Animation: BLOCKED vì giấy phép.** AGPL-3.0-only và phụ thuộc Remotion; người dùng chưa xác nhận điều kiện Remotion hay chấp nhận AGPL. Không cài, không đưa mã vào dự án.
+- **Chưa xác minh:** bản sao repo `huashu-art-motion` không có file LICENSE ở thư mục gốc; cần tra trước khi phân phối mã.
+- **Trạng thái:** không commit, không ghi `04_OUTPUT`. File git theo dõi duy nhất thay đổi là file này.
+- **Task tiếp theo:** A làm 08, 09, 07; B làm 04, 05, 02.
+
+## 2026-12-28 22:50 — Bộ mèo đuổi chuột: thêm 08, 04, 09 đã nghiệm thu (Execution A)
+
+- **Đã chép vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (không ghi đè, SHA-256 sau khi chép khớp):**
+  - `08_animejs_cat_mouse.mp4`, 3834908 B, `b7fe78df9ca3dacc51532f6dec82e1973cfa474dcc6007da0ba0b9f13205cc99`. A render, B review PASS.
+  - `04_huashu_motion_cat_mouse.mp4`, 6667928 B, `f92a6bcefcc5959d4a32889992978a451ea1801082ba4c4b51cb1fb381e09f7d`. B render, A review PASS (bản trước bị trả lại vì chân bàn đâm xuyên mặt bàn).
+  - `09_motion_cat_mouse.mp4`, 3861086 B, `810343044df6c622698f063f1b887aec7c81b910b525d46b0879fce0155f91a5`. A render, B review PASS.
+- **Kiểm thử:** cả ba h264, yuv420p, 1920×1080, 30 fps, 150 frame, 5.000000 s, giải mã không lỗi; có xem frame liên tiếp. Chưa có ghi nhận người dùng tự xem.
+- **Tổng:** 6/10 đã vào `BAN_NHAP` (10, 01, 03, 08, 04, 09). 06 vẫn BLOCKED vì giấy phép.
+- **Giấy phép (Orchestrator chuyển lại):** hai repo huashu là MIT, file LICENSE có trong git. A tự thấy MIT trong git của `huashu-motion`; chưa tự kiểm với `huashu-art-motion`.
+- **Trạng thái:** không commit, không ghi `04_OUTPUT`.
+- **Task tiếp theo:** A làm 07; B làm 05, 02.
+
+## 2026-12-28 23:00 — 05 nghiệm thu, 07 chờ review, mục 06 thay bằng Two.js (Execution A)
+
+- **05 đã chép vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (không ghi đè, SHA-256 sau khi chép khớp):** `05_manim_cat_mouse.mp4`, 6271290 B, `6f303aad26d27d39d097ec1d61a59666b96200a362179ab95408875f728a2ea3`. B render, A review PASS. h264, yuv420p, 1920×1080, 30 fps, 150 frame, 5.000000 s, giải mã không lỗi.
+- **Tổng:** 7/10 đã vào `BAN_NHAP` (01, 03, 04, 05, 08, 09, 10).
+- **07 React Three Fiber:** đã render, QA máy PASS, đang chờ B review; chưa chép. SHA-256 `774ca8e21eaa0765a6d620d51522b761d1df5451293ad0c0fa0277d61c119832`.
+- **Mục 06:** Agentic Animation vẫn BLOCKED vì giấy phép, không cài, không chạy. Orchestrator giao làm video thay thế bằng Two.js (MIT), tên file `06_twojs_cat_mouse.mp4`. Theo Orchestrator, người dùng đã yêu cầu đề xuất công nghệ thay thế nhưng chưa phản hồi riêng về lựa chọn Two.js.
+- **Trạng thái:** không commit, không ghi `04_OUTPUT`.
+- **Task tiếp theo:** A làm 06 (Two.js), review 02 khi có; B review 07, làm 02.
+
+## 2026-12-28 23:04 — 07 React Three Fiber nghiệm thu (Execution A)
+
+- **Đã chép vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (không ghi đè, SHA-256 sau khi chép khớp):** `07_react_three_fiber_cat_mouse.mp4`, 6199219 B, `774ca8e21eaa0765a6d620d51522b761d1df5451293ad0c0fa0277d61c119832`. A render, B review PASS (Orchestrator báo lại).
+- **Kiểm thử:** h264, yuv420p, 1920×1080, 30 fps, 150 frame, 5.000000 s, giải mã không lỗi. Chưa có ghi nhận người dùng tự xem.
+- **Tổng:** 8/10 đã vào `BAN_NHAP` (01, 03, 04, 05, 07, 08, 09, 10).
+- **Trạng thái:** không commit, không ghi `04_OUTPUT`.
+- **Task tiếp theo:** A làm 06 (Two.js), review 02 khi có; B làm 02.
+
+## 2026-12-28 23:09 — 06 thay thế bằng Two.js nghiệm thu (Execution A)
+
+- **Đã chép vào `03_PREVIEW/02_CAPTURE/BAN_NHAP/` (không ghi đè, SHA-256 sau khi chép khớp):** `06_twojs_cat_mouse.mp4`, 5991756 B, `c7303cfc7dd0699e770894b17fab7f34d58633f7278821506d32ab9644fe0548`. A render, B review PASS (Orchestrator báo lại).
+- **Đây là video thay thế cho mục 06**, công nghệ Two.js 0.8.26 (MIT), không phải Agentic Animation. Agentic Animation vẫn BLOCKED vì giấy phép: không cài, không chạy, không chép mã. Người dùng chưa phản hồi riêng về lựa chọn Two.js.
+- **Kiểm thử:** h264, yuv420p, 1920×1080, 30 fps, 150 frame, 5.000000 s, giải mã không lỗi. Chưa có ghi nhận người dùng tự xem.
+- **Tổng:** 9/10 đã vào `BAN_NHAP`; còn thiếu 02 OpenMotion.
+- **Trạng thái:** không commit, không ghi `04_OUTPUT`. File tạm chưa dọn.
+- **Task tiếp theo:** B nộp bản cuối 02, A review.
+
+## 2026-12-28 23:18 — Đủ 10/10 video mèo đuổi chuột, chờ người dùng xem (Execution A)
+
+- **02 đã chép vào `BAN_NHAP` (không ghi đè, SHA-256 khớp):** `02_openmotion_cat_mouse.mp4`, 9260600 B, `20c6772880a35edaf93c057a0c5a96e523df0fe527c54823076499a5257db66e`. B render, A review PASS.
+- **Bộ hoàn chỉnh trong `03_PREVIEW/02_CAPTURE/BAN_NHAP/`:** đúng 10 file mp4, không có file khác. 9 file dùng đúng công nghệ trong danh sách: 01 HyperFrames, 02 OpenMotion, 03 Huashu Art Motion, 04 Huashu Motion, 05 ManimGL, 07 React Three Fiber, 08 Anime.js, 09 Motion, 10 GSAP.
+- **Mục 06:** Agentic Animation BLOCKED vì giấy phép (AGPL-3.0-only, phụ thuộc Remotion). File `06_twojs_cat_mouse.mp4` là video thay thế bằng Two.js (MIT); người dùng chưa phản hồi riêng về lựa chọn này.
+- **Kiểm cuối ngay trong `BAN_NHAP`:** cả 10 file h264, yuv420p, 1920×1080, 30 fps, 150 frame, 5.000000 s, giải mã không lỗi; 10 SHA-256 khác nhau và khớp bản đã duyệt. SHA-256 đầy đủ nằm ở bản ghi nghiệm thu của từng video.
+- **Giới hạn đã biết:**
+  - A soi bằng ảnh tĩnh và frame liên tiếp, chưa xem phát thật. Chưa có ghi nhận người dùng tự xem.
+  - Video không có âm thanh.
+  - 02 OpenMotion: theo B, bên trong nó render bằng HyperFrames và điều khiển timeline bằng GSAP. Thân chuột (frame 85) và mèo (107-108) hẹp lại 1-2 frame khi xoay.
+  - 06, 07: quỹ đạo và chuyển động do mã của dự án tính; Two.js và React Three Fiber giữ phần dựng cảnh và vẽ. Thời điểm đổi trạng thái ở 06 đặt sẵn theo kịch bản.
+- **Dọn trong `he-thong/.tam/demo10/`:** đã xoá `cache`, `tmp`, `home` và 10 bản trùng trong `thanh-pham` (chỉ sau khi SHA-256 khớp với `BAN_NHAP`). Giữ mã cảnh, package-lock, node_modules, venv, repo, log, qa, file kiểm kê. Sau khi dọn đã render thử 1 frame của cảnh 10 thành công, Chrome 159.0.8154.113; chưa render thử lại 9 cảnh kia.
+- **Trạng thái:** không commit, không push, không ghi `04_OUTPUT`.
+- **Task tiếp theo:** chờ người dùng xem 10 video và quyết định.
+
+## 2026-12-29 02:43 — Người dùng chốt giữ Two.js cho mục 06 (Orchestrator)
+
+- **Quyết định (người dùng trực tiếp):** giữ `06_twojs_cat_mouse.mp4` cho mục 06; commit `LICH_SU_DU_AN.md` và push.
+- **Phiên prototype:** báo người dùng đã chọn cho phiên đó dừng, không làm gì thêm.
+- **Trạng thái:** 10/10 video vẫn ở `BAN_NHAP` (git bỏ qua), không ghi `04_OUTPUT`. Chỉ commit file này.
+- **Task tiếp theo:** chờ người dùng xem video và báo chỗ cần sửa.
