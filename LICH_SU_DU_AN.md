@@ -315,3 +315,12 @@ Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, kh�
 - **Đã xoá trong `he-thong/.tam/demo10/` (khoảng 570 MB):** ảnh thử, ảnh review, bản render cũ, log, cache của cảnh 05. Giữ mã 10 cảnh, thư viện, venv, repo và bảng kiểm kê. SHA-256 của 10 video không đổi sau khi dọn.
 - **Giới hạn:** chưa render thử lại sau lần dọn này. Chưa có ghi nhận người dùng đã xem video. `04_OUTPUT` vẫn chỉ có `.gitkeep`.
 - **Task tiếp theo:** dừng, chờ chỉ thị. Bản ghi này đi trong commit chỉ lịch sử ngay sau `36cf222`.
+
+## 2026-12-29 02:57 — Tự chép 03_PREVIEW và 04_OUTPUT sang Google Drive sau mỗi commit (Orchestrator)
+
+- **Quyết định (người dùng trực tiếp):** commit thì file tự lên Google Drive, giữ cấu trúc như git, để chia sẻ bằng một link. Người dùng tự đăng nhập Google Drive cho máy tính (bản 135.0.1.0).
+- **Đã làm:** thêm hook `.git/hooks/post-commit` và cấu hình `drive.target` = `G:/My Drive/tap-van-nghe`. Cả hai chỉ có trên máy này, không nằm trong kho; clone sang máy khác phải cài lại.
+- **Cách chạy:** chỉ chép file đã commit trong `03_PREVIEW` và `04_OUTPUT`, một chiều từ máy sang Drive. Không xoá gì trên Drive; bản mới commit ghi đè file cùng tên. Drive tắt thì commit vẫn thành công, lần sau chép bù. Chạy lại bằng tay: `git hook run post-commit`.
+- **Kiểm thử:** chạy hook trực tiếp: 13 file (10 video, 3 mẫu) khớp blob ở HEAD; chạy lần hai chép 0 file; đích không tồn tại thì chỉ báo, không ghi trạng thái.
+- **Giới hạn:** chưa xác nhận Drive đã tải xong lên mạng. Chưa có ghi nhận link công khai đã bật; việc này người dùng tự làm. Chưa thử với commit có file mới hay file bị xoá.
+- **Task tiếp theo:** dừng, chờ chỉ thị. Bản ghi này đi trong commit chỉ lịch sử ngay sau `8e8c20e`.
