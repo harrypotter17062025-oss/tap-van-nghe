@@ -193,3 +193,17 @@ Ghi chú: (1) Đính chính: kiểm trước commit, B đã đọc `README.md`, 
 - **Không sửa:** đường dẫn máy trong commit `4d9a210` và email trong commit (phải viết lại lịch sử); nhánh mặc định `main`, rào kỹ thuật chặn đọc nguồn (chờ người dùng).
 - **Người dùng duyệt trực tiếp:** sửa P1 + P2, chạy `uv lock` và unittest sẵn có; commit và push nhánh làm việc chỉ sau khi B PASS; không force push.
 - **Task tiếp theo:** B review cây đã stage. Merge `main` mới được Orchestrator chuyển lại, chờ người dùng xác nhận trực tiếp.
+
+## 2026-12-28 21:28 — Reviewer B: bản sửa sau kiểm toán (Orchestrator chuyển lại)
+
+Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, không chạy; `uv lock` và unittest theo A. Còn lại (P2): nếu `van-nghe-moi.mp4` cũng đang mở thì mất video vừa dựng; `CLAUDE.md` mục "Đường dẫn chuẩn" chưa nhắc `BAN_NHAP`.
+
+## 2026-12-28 21:28 — Đã commit, push và đưa lên `main` (Execution A)
+
+- **Task:** đưa bản sửa đã review lên nhánh làm việc và `main`.
+- **Kết quả:** commit nguồn `3700da1488b4cbfb914672ebde3b3da58062a606`; `main` fast-forward từ `7994710` sang đúng SHA đó (SHA sau merge trùng SHA nguồn, không có merge commit); không force.
+- **Kiểm thử:** trên mã của cây này, unittest 4/4 OK và `uv lock --check` đạt. Kiểm `origin/main` sau khi đẩy: 30 file, không thấy media, cache, file tạm, file khoá; không thấy mẫu bí mật hay email trong nội dung (không quét `uv.lock`).
+- **Lỗi/giới hạn:** các mục NOT_VERIFIED như bản ghi 21:25. Email vẫn nằm trong thông tin commit.
+- **Backlog:** hai mục P2 của B ở bản ghi trên.
+- **Người dùng duyệt trực tiếp:** commit, push nhánh làm việc sau B PASS; "B PASS thì fast-forward main, không force push".
+- **Task tiếp theo:** không, dừng chờ chỉ thị. Bản ghi này đi trong commit chỉ lịch sử ngay sau `3700da1`, cũng được fast-forward lên `main`.
