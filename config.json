@@ -1,0 +1,9 @@
+{
+  "interval_seconds": 10,
+  "frames_per_segment": 4,
+  "width": 640,
+  "image_format": "jpg",
+  "sample_fps": 4,
+  "min_tail_seconds": 1.0,
+  "scene_threshold": 10
+}
