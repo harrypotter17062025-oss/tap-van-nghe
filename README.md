@@ -2,7 +2,7 @@
 
 Biến video và ảnh thành video hoạt hình để làm nền cho tiết mục múa.
 
-> **Đang ở giai đoạn dựng khung (BASE), chưa có video thành phẩm.**
+> **Đã có phim hoàn chỉnh đầu tiên: "Đi để trở về", 5 phút 03 giây, 102 cảnh.** Phim không nằm trong kho vì nặng, được chia sẻ qua Google Drive.
 
 ## File nào để ở đâu?
 
@@ -38,6 +38,41 @@ Quy tắc cho trợ lý AI nằm ở [CLAUDE.md](CLAUDE.md), lịch sử công v
 - Nếu bản nháp cũ đang mở trong trình phát, bản mới được lưu thành `van-nghe-moi.mp4`.
 
 Trong `01_INPUT` có nhạc thì video dùng nhạc đó (có nhiều file thì chỉ lấy một), không có thì giữ tiếng gốc.
+
+## Làm phim hoạt hình "Đi để trở về"
+
+Đây là cách làm khác với hai nút trên: nhân vật chibi và bối cảnh được **vẽ mới hoàn toàn bằng code**, không phải lọc màu từ ảnh hay video.
+
+1. Chép đúng một file beat vào `01_INPUT/AUDIO`. Các mốc cắt cảnh đã đo theo bản beat dài 220,8 giây; dùng bản khác thì chương trình sẽ báo và dừng.
+2. Chép `he-thong/hoat_hinh/ten_rieng.mau.toml` thành `ten_rieng.toml` rồi ghi tên thật. File này chỉ nằm trên máy.
+3. Nhấp đúp **3-LAM-HOAT-HINH**. Phim, bản nhẹ và ảnh kịch bản nằm trong `03_PREVIEW/02_CAPTURE/BAN_NHAP`.
+
+Lần đầu cần mạng để tải thư viện, phông chữ và giọng đọc (khoảng 70MB). Cần có Google Chrome.
+Nếu bị ngắt giữa chừng, chạy lại sẽ làm tiếp các cảnh còn thiếu.
+
+Chạy từng phần, trong cửa sổ lệnh ở thư mục dự án:
+
+| Lệnh | Việc |
+|---|---|
+| `3-LAM-HOAT-HINH canh 60` | Vẽ lại cảnh 60 (và cảnh 61, vì hai cảnh hoà vào nhau) |
+| `3-LAM-HOAT-HINH anh 60` | Vẽ lại ảnh đại diện của cảnh 60 |
+| `3-LAM-HOAT-HINH am-thanh` | Làm lại âm thanh |
+| `3-LAM-HOAT-HINH ghep` | Ghép lại phim sau khi sửa |
+| `3-LAM-HOAT-HINH tat-ca --luong 2` | Vẽ 2 cảnh cùng lúc: nhanh hơn, tốn RAM hơn |
+
+### Công nghệ
+
+| Phần | Công nghệ | File |
+|---|---|---|
+| Nhân vật, đồ vật, bố cục | SVG sinh bằng Python | `net_ve.py`, `canh.py` |
+| Vẽ SVG thành ảnh | Google Chrome qua Playwright | `dung_phim.py` |
+| Nền kiểu sơn dầu, ghép lớp, hoà cảnh | OpenCV, NumPy (nhiều lớp nét cọ theo hướng màu) | `net_ve.py`, `dung_phim.py` |
+| Giọng đọc | sherpa-onnx với giọng Piper `vais1000`; đổi vai bằng WORLD (pyworld) | `am_thanh.py` |
+| Tiếng chim, gió, tàu, piano | Tổng hợp bằng NumPy, SciPy | `am_thanh.py` |
+| Khớp nhịp | Đo beat 96 nhịp/phút, cắt cảnh theo ô nhịp 2,5 giây | `canh.py`, `am_thanh.py` |
+| Mã hoá, ghép phim | FFmpeg (H.264, AAC) | `dung_phim.py` |
+
+Không dùng AI tạo ảnh hay tạo video. Giấy phép: phông Montserrat (OFL), giọng vais1000 (CC BY 4.0, cần ghi nguồn khi công bố).
 
 ## File của bạn và kho công khai
 

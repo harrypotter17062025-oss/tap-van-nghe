@@ -333,3 +333,17 @@ Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, kh�
 - **Kiểm thử:** `git check-ignore` đúng với 10 đường dẫn mẫu; hook chép 13 file và so khớp, chạy lần hai chép 0 file; SHA-256 của 10 video trên máy không đổi. **Chưa chạy bộ test.**
 - **Giới hạn:** 10 video (khoảng 66 MB) vẫn nằm trong lịch sử git từ `36cf222`; không viết lại lịch sử.
 - **Task tiếp theo:** dừng, chờ chỉ thị. Bản ghi này đi cùng commit thay đổi, ngay sau `831c3a2`.
+
+## 2026-12-31 05:50 — Phim hoạt hình "Đi để trở về" và mã nguồn (phiên Claude trên cloud)
+
+- **Task:** dựng phim nền 5 phút theo kịch bản của người dùng, rồi đưa mã nguồn vào kho.
+- **Quyết định (người dùng trực tiếp, phiên này):** cho dùng ảnh, beat và kịch bản đã gửi trong phiên; duyệt phim và yêu cầu sửa cảnh cảm ơn, after credit; cho cập nhật mã, push nhánh làm việc và merge `main`.
+- **Phạm vi:** làm trên bản clone trong máy cloud, không phải `D:/tap-van-nghe`. Không đụng file trên máy người dùng.
+- **File tạo:** `he-thong/hoat_hinh/` (`cau_hinh.py`, `net_ve.py`, `canh.py`, `dung_phim.py`, `am_thanh.py`, `tai_nguyen.py`, `kich_ban_hinh.py`, `__main__.py`, `ten_rieng.mau.toml`), `he-thong/tests/test_hoat_hinh.py`, `3-LAM-HOAT-HINH.cmd`.
+- **File sửa:** `he-thong/pyproject.toml` và `uv.lock` (thêm nhóm `hoat-hinh`, không đổi thư viện cũ), `.gitignore` (chặn `ten_rieng.toml`), `README.md`, `SKILL.md`. Không sửa `CLAUDE.md` và mã `tap_van_nghe/`.
+- **Kết quả:** phim 302,6 giây, 9078 khung hình, 1920×1080, 30 fps, 102 cảnh. Phim, ảnh kịch bản, ảnh nguồn và beat không đưa lên kho; đã gửi người dùng trong phiên chat.
+- **Riêng tư:** tên người, tên phòng và thơ giải thưởng tách ra `ten_rieng.toml`, chỉ có trên máy. Có test kiểm mã nguồn không chứa các tên này.
+- **Kiểm thử (Linux, Python 3.12):** unittest 9/9 OK. Chạy mã trong kho: âm thanh, 102 ảnh, 4 cảnh (19, 20, 101, 102), ghép phim và ảnh kịch bản; phim ghép ra khớp bản đã giao (SSIM thấp nhất 0,988, lấy mẫu mỗi giây một khung hình).
+- **NOT_VERIFIED:** chưa chạy trên Windows, kể cả `3-LAM-HOAT-HINH.cmd`. Chưa dựng liền một mạch đủ 102 cảnh bằng bản mã đã đóng gói (98 cảnh còn lại lấy từ bản mã gốc trước khi đóng gói). Âm thanh chỉ kiểm bằng máy, chưa có người nghe xác nhận. Chưa chiếu thử ở hội trường.
+- **Giới hạn:** mốc nhạc đo riêng cho một bản beat dài 220,8 giây. Mặc định vẽ một cảnh mỗi lần vì máy người dùng từng treo khi thiếu RAM (bản ghi 2026-12-28 22:07).
+- **Task tiếp theo:** người dùng chạy thử trên Windows; xác nhận kết quả bình chọn và sự đồng ý của người được nêu tên trước khi chiếu.

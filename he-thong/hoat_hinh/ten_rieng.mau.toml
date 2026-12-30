@@ -1,0 +1,13 @@
+# Mẫu tên hiện trong phim. ĐỪNG ghi tên thật vào file này: kho đang công khai.
+# Chép file này thành ten_rieng.toml (git bỏ qua), rồi ghi tên thật vào bản chép.
+phong = "PHÒNG CỦA BẠN"      # tên đầy đủ, viết hoa, bắt đầu bằng chữ PHÒNG
+phong_tat = "PHÒNG"          # tên viết tắt
+y_tuong = "Nhóm ý tưởng"     # Idea by
+san_xuat = "Tên A"
+bien_kich = "Tên B"
+dao_dien = "Tên C"
+hien_mau = "BẠN D"           # nên không quá 8 chữ
+ben_bi = "BẠN E"
+dich_vu = "BẠN F"
+ben_bi_tho = ["Dòng thơ thứ nhất", "Dòng thơ thứ hai", "Dòng thơ thứ ba"]
+dich_vu_tho = ["Dòng thơ thứ nhất", "Dòng thơ thứ hai", "Dòng thơ thứ ba"]

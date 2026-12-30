@@ -10,5 +10,16 @@ dependencies = [
     "opencv-python-headless>=4.10",
 ]
 
+[dependency-groups]
+# Chỉ cần cho phim hoạt hình (3-LAM-HOAT-HINH.cmd)
+hoat-hinh = [
+    "playwright>=1.50",
+    "pyworld-prebuilt>=0.3.6",
+    "scipy>=1.14",
+    "sherpa-onnx==1.12.40",
+    "sherpa-onnx-core==1.12.40",  # sherpa-onnx không tự kéo gói này về
+    "soundfile>=0.13",
+]
+
 [tool.uv]
 package = false

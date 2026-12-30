@@ -50,6 +50,13 @@ Chạy bằng Git Bash. Test tự sinh media giả; ba biến `TMPDIR`, `TEMP`, 
 8. **Kiểm tra bản nháp:** `ffprobe` để đối chiếu thời lượng và âm thanh, rồi xem lại toàn bộ video.
 9. **Chờ người dùng duyệt**, rồi mới chép bản nháp sang `04_OUTPUT/`. Không ghi đè bản đã duyệt nếu chưa được phép.
 
+## Phim hoạt hình vẽ bằng code (`he-thong/hoat_hinh/`)
+
+- Chạy bằng `.\3-LAM-HOAT-HINH.cmd` (`tat-ca`, `anh`, `canh`, `am-thanh`, `ghep`, `kich-ban`); vẫn phải được phép trước khi chạy.
+- Thêm hoặc sửa cảnh trong `canh.py`: một hàm nền `b_*()`, một hàm hình `f_*(t, u)`, rồi khai báo trong `_timeline()`. Giữ mốc cắt theo ô nhịp 2,5 giây; `test_hoat_hinh.py` kiểm điều này.
+- Xem ảnh (`anh <số>`) trước, đúng rồi mới dựng cảnh (`canh <số>`) và `ghep`.
+- Tên người, tên phòng chỉ ghi trong `ten_rieng.toml` (git bỏ qua), không ghi vào mã nguồn. Không vẽ trẻ em trong ảnh, không vẽ logo hay linh vật của công ty.
+
 ## BACKLOG (chưa dùng được, không hứa với người dùng)
 
 - 3–4 phương án **thiết kế** khác nhau cho mỗi đoạn. Ba mẫu hiện có chỉ là bộ lọc phong cách hoạt hình. Mã dở dang, chưa kiểm thử ở `he-thong/xem_truoc/`: chỉ có trên máy này (git bỏ qua), cần `pillow` là thư viện dự án không còn khai báo.

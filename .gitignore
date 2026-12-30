@@ -72,6 +72,8 @@ Thumbs.db
 desktop.ini
 
 # 4. Bi mat
+# ten rieng hien trong phim, chi giu tren may
+/he-thong/hoat_hinh/ten_rieng.toml
 .env
 .env.*
 *.key
