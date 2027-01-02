@@ -36,6 +36,31 @@ class TimelineTest(unittest.TestCase):
                     ET.fromstring(f"<svg>{svg}</svg>")
 
 
+class VoiceTest(unittest.TestCase):
+    def test_cat_ban_thu_thanh_tung_ve(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        try:
+            import numpy as np
+            import soundfile as sf
+            from hoat_hinh import am_thanh
+        except ImportError:
+            self.skipTest("chưa cài nhóm thư viện hoat-hinh")
+        sr, doan = 24000, []
+        for dai in (1.0, 1.5, .8, 1.2):
+            doan += [.3 * np.sin(2 * np.pi * 150 * np.arange(int(dai * sr)) / sr), np.zeros(int(.5 * sr))]
+        with tempfile.TemporaryDirectory() as tam, patch.object(am_thanh, "INPUT_DIR", Path(tam)):
+            self.assertIsNone(am_thanh._doc_loi_thu(4))
+            (Path(tam) / "HOAT_HINH").mkdir()
+            sf.write(Path(tam) / "HOAT_HINH" / "loi-dan.wav", np.concatenate(doan), sr)
+            ve = am_thanh._doc_loi_thu(4)
+            for x, dai in zip(ve, (1.0, 1.5, .8, 1.2), strict=True):
+                self.assertAlmostEqual(len(x) / am_thanh.SR, dai, delta=.15)
+            with self.assertRaises(am_thanh.AppError):
+                am_thanh._doc_loi_thu(6)
+
+
 class PrivacyTest(unittest.TestCase):
     def test_ten_rieng_khong_len_git(self):
         self.assertEqual(subprocess.run(["git", "check-ignore", "-q", "--no-index", "he-thong/hoat_hinh/ten_rieng.toml"], cwd=ROOT).returncode, 0)

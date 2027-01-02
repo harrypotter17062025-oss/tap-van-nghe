@@ -12,7 +12,8 @@ import cv2
 import numpy as np
 
 from .cau_hinh import ANH_DIR, CLIP_DIR, FPS, NEN_DIR, AppError
-from .canh import SHOTS, H, W, brush_texture, ease, g, paint
+from .anh_that import khung_anh_that, quet_co
+from .canh import ANH_THAT, SHOTS, H, W, brush_texture, ease, g, paint
 from .tai_nguyen import font_css
 
 VE_MOI_GIAY = 10  # nhân vật được vẽ lại 10 lần mỗi giây, cho cảm giác vẽ tay
@@ -97,53 +98,75 @@ def _phong(image: np.ndarray, u: float, a: float, b: float) -> np.ndarray:
                           flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
+class Canh:
+    """Một cảnh đã nạp sẵn nền; khung(t) trả về hình tại giây t, chưa có lời dẫn và chưa hoà cảnh."""
+
+    def __init__(self, i: int, trang: Trang, van_co: np.ndarray):
+        self.i, self.trang, self.van_co = i, trang, van_co
+        bat_dau, ket_thuc, _, self.hinh, self.zoom0, self.zoom1, self.loi, _ = SHOTS[i]
+        self.dai = ket_thuc - bat_dau
+        self.nen = _nen(i, trang)
+        self.that, self.lop = None, None
+        if i in ANH_THAT:
+            ten, self.lop = ANH_THAT[i]
+            self.that = khung_anh_that(ten, i, self.nen)
+            # Hình chibi hiện trước, rồi nét cọ quét ra ảnh thật đúng phách.
+            self.quet = 2.5 if i == len(SHOTS) - 1 else 1.25
+        self._net, self._ve, self._tren = -1, None, None
+
+    def khung(self, t: float) -> np.ndarray:
+        net = int(t * VE_MOI_GIAY + 1e-6)
+        tn = net / VE_MOI_GIAY
+        p = 0.0 if self.that is None else min(1.0, max(0.0, (t - self.quet) / .8))
+        if net != self._net:
+            if p < 1:
+                self._ve = _chong(self.nen, self.trang.chup(self.hinh(tn, tn / self.dai)), self.van_co)
+            tren = _tua_de(tn) if self.i == CANH_TUA_DE else self.lop(tn, tn / self.dai) if self.lop and (p > 0 or self.that is None) else None
+            self._tren = self.trang.chup(tren) if tren else None
+            self._net = net
+        u = t / self.dai
+        if p < 1:
+            ra = _phong(self._ve, u, self.zoom0, self.zoom1)
+        if p > 0:
+            that = _phong(self.that, u, self.zoom0, self.zoom1)
+            m = quet_co(p) if p < 1 else None
+            ra = that if m is None else (ra * (1 - m) + that * m).astype(np.uint8)
+        if self._tren is not None:
+            ra = _chong(ra, self._tren, self.van_co if self.lop else None)
+        return ra
+
+
 def ve_anh(i: int) -> None:
     """Một ảnh đại diện cho mỗi cảnh, dùng cho ảnh kịch bản và các tấm Polaroid cuối phim."""
-    bat_dau, ket_thuc, _, hinh, *_ = SHOTS[i]
-    t = (ket_thuc - bat_dau) * .72
     with Trang() as trang:
-        anh = _chong(_nen(i, trang), trang.chup(hinh(t, .72)), brush_texture())
-        if i == CANH_TUA_DE:
-            anh = _chong(anh, trang.chup(_tua_de(t)))
-        _luu(ANH_DIR / f"{i + 1:03d}.png", anh)
+        canh = Canh(i, trang, brush_texture())
+        canh.zoom0 = canh.zoom1 = 1
+        _luu(ANH_DIR / f"{i + 1:03d}.png", canh.khung(canh.dai * .72))
     print(f"Ảnh {i + 1}/{len(SHOTS)}", flush=True)
 
 
 def ve_clip(i: int) -> None:
-    bat_dau, ket_thuc, _, hinh, zoom0, zoom1, loi, _ = SHOTS[i]
-    dai = ket_thuc - bat_dau
-    so_khung = round(ket_thuc * FPS) - round(bat_dau * FPS)
+    so_khung = round(SHOTS[i][1] * FPS) - round(SHOTS[i][0] * FPS)
     van_co = brush_texture()
     dich, tam = CLIP_DIR / f"{i + 1:03d}.mp4", CLIP_DIR / f"{i + 1:03d}.tmp.mp4"
     with Trang() as trang:
-        nen = _nen(i, trang)
-        phu_de = trang.chup(_loi_dan(loi)) if loi else None
-        truoc = None
-        if i:
-            q = SHOTS[i - 1]
-            truoc = _phong(_chong(_nen(i - 1, trang), trang.chup(q[3](q[1] - q[0], 1)), van_co), 1, q[4], q[5])
+        canh = Canh(i, trang, van_co)
+        phu_de = trang.chup(_loi_dan(canh.loi)) if canh.loi else None
+        cu = Canh(i - 1, trang, van_co) if i else None
+        truoc = cu.khung(cu.dai) if cu else None
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(tam)], stdin=subprocess.PIPE)
-        net_cu, tua = -1, None
         for k in range(so_khung):
             t = k / FPS
-            net = int(t * VE_MOI_GIAY + 1e-6)
-            if net != net_cu:
-                tn = net / VE_MOI_GIAY
-                hien = _chong(nen, trang.chup(hinh(tn, tn / dai)), van_co)
-                tua = trang.chup(_tua_de(tn)) if i == CANH_TUA_DE else None
-                net_cu = net
-            khung = _phong(hien, k / so_khung, zoom0, zoom1)
-            if tua is not None:
-                khung = _chong(khung, tua)
+            khung = canh.khung(t)
             if truoc is not None and k < HOA_CANH:
                 p = (k + 1) / (HOA_CANH + 1)
                 khung = cv2.addWeighted(truoc, 1 - p, khung, p, 0)
             if i == 0:
                 khung = (khung * ease((t + .03) / 1.3)).astype(np.uint8)
             if i == len(SHOTS) - 1:
-                khung = (khung * ease((dai - t) / .5)).astype(np.uint8)
+                khung = (khung * ease((canh.dai - t) / .5)).astype(np.uint8)
             if phu_de is not None:
                 khung = _chong(khung, phu_de)
             ffmpeg.stdin.write(khung.tobytes())

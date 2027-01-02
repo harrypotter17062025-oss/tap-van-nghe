@@ -2,7 +2,7 @@
 
 Biến video và ảnh thành video hoạt hình để làm nền cho tiết mục múa.
 
-> **Đã có phim hoàn chỉnh đầu tiên: "Đi để trở về", 5 phút 03 giây, 102 cảnh.** Phim không nằm trong kho vì nặng, được chia sẻ qua Google Drive.
+> **Đã có phim hoàn chỉnh đầu tiên: "Đi để trở về", 5 phút 03 giây, 94 cảnh.** Phim không nằm trong kho vì nặng, được chia sẻ qua Google Drive.
 
 ## File nào để ở đâu?
 
@@ -43,7 +43,7 @@ Trong `01_INPUT` có nhạc thì video dùng nhạc đó (có nhiều file thì 
 
 Đây là cách làm khác với hai nút trên: nhân vật chibi và bối cảnh được **vẽ mới hoàn toàn bằng code**, không phải lọc màu từ ảnh hay video.
 
-1. Chép đúng một file beat vào `01_INPUT/AUDIO`. Các mốc cắt cảnh đã đo theo bản beat dài 220,8 giây; dùng bản khác thì chương trình sẽ báo và dừng.
+1. Chép đúng một file beat vào `01_INPUT/AUDIO`. Các mốc cắt cảnh đã đo theo bản beat dài 220,8 giây; dùng bản khác thì chương trình sẽ báo và dừng. Giọng dẫn và ảnh thật để ở `01_INPUT/HOAT_HINH`: `loi-dan.wav` (bốn câu dẫn, nghỉ ở dấu ba chấm) và bốn ảnh `ket-1-ao-dai`, `ket-2-chuyen-di`, `ket-3-lop-hoc`, `ket-4-tap-the`. Thiếu file nào thì phim dùng giọng AI hoặc hình vẽ thay.
 2. Chép `he-thong/hoat_hinh/ten_rieng.mau.toml` thành `ten_rieng.toml` rồi ghi tên thật. File này chỉ nằm trên máy.
 3. Nhấp đúp **3-LAM-HOAT-HINH**. Phim, bản nhẹ và ảnh kịch bản nằm trong `03_PREVIEW/02_CAPTURE/BAN_NHAP`.
 

@@ -494,7 +494,7 @@ def f_hm1(t, u):
     s += pt(f"M1190,520 Q1180,760 {980+sh},{716}", "none", O, 11) + pt(f"M1190,520 Q1180,760 {980+sh},{716}", "none", "#e0404a", 5)
     s += armchair(850 + sh, 1010, 1.2, HERO, .1, "tense", ((-66, -122), (84, -150)), t, "", cross=True) + rc(962 + sh, 700, 34, 24, "#fffaf0", 5) + sweat(850, 540, .95, t, 4)
     s += P(NURSE, 1500, 1020, 1.75, look=-.7, mood="happy", arms=((-108, -170), (60, -112)), blink=bl(t, .6)) + rc(1650, 760, 230, 20, "#dfe6ea", 4) + rc(1670, 780, 16, 230, "#b9c4ca", 0) + rc(1840, 780, 16, 230, "#b9c4ca", 0) + drop(1720, 712, .7) + g(rc(-26, -62, 52, 62, "#8fd0ec", 6) + T(0, -22, 20, "#fff", "SỮA"), 1810, 760)
-    s += tag(850, 1046, .85 + .05 * S(t, .8))
+    s += tag(850, 985, 1.05 + .05 * S(t, .8))
     return s + bubble(560, 292, 390, 92, 770, 440, ["Sợ kim quá đi…"], 40, ease((t - 1.3) / .3))
 # Hiến máu 2: tưởng tượng ống tiêm khổng lồ rượt
 def b_hm2(): return defs([(0, "#7a4fc0"), (1, "#e06aa8")]) + rc(0, 0, W, H, "url(#g0)", 0, None) + "".join(F(f"M960,560 L{960+1500*math.cos(a):.0f},{560+1500*math.sin(a):.0f} L{960+1500*math.cos(a+.2):.0f},{560+1500*math.sin(a+.2):.0f} Z", "#ffd36b", .45) for a in [i * .4 for i in range(16)]) + F("M0,880 Q480,820 960,880 T1920,870 V1080 H0Z", "#5a3a9a")
@@ -507,7 +507,6 @@ def f_hm2(t, u):
     s += g(syr, x0 + 60, y, 1.05, S(t, 1.6, 3)) + P(NURSE, x0 + 230, y + 8, 1.15, legs=False, mood="happy", arms=((-104, -300 + S(t, 1.6, 16)), (104, -300 - S(t, 1.6, 16))))
     hx = 1330 + 70 * S(t, .45)
     s += P(HERO, hx, 960 - b, 1.7, mood="scared", look=-.3, walk=t * 17, tilt=S(t, 1.6, 6), arms=((-112, -300 + S(t, 3, 14)), (112, -300 - S(t, 3, 14)))) + sweat(hx, 440, 1.2, t * 2, 4)
-    s += tag(hx, 1030, .9)
     s += g(T(0, 0, 110, "#fff36b", "Á Á Á Á!", "#7a2f8f", 20, wt=900), 1540, 210, 1 + .06 * S(t, 3.2), -8) + bubble(720, 150, 460, 100, x0 + 330, y - 330, ["Từ từ đã anh ơi!"], 44, ease((t - 1.2) / .3))
     return s
 # Hiến máu 3: xong rồi á?
@@ -518,7 +517,6 @@ def f_hm3(t, u):
     s += (sweat(760, 520, 2.0, t, 4) if t < 2.7 else "") + g(rc(-46, -18, 92, 36, "#f6d9b8", 16) + heart(0, 0, .3), 760 + 74 * 3.1, 1420 - 176 * 3.1, 1.5, -30)
     s += P(NURSE, 1500, 1330, 2.45, legs=False, look=-.7, mood="happy", arms=((-108, -232 + S(t, 1.6, 8)), (60, -112)))
     s += g(pt("M-60,0 H40", "none", O, 22) + pt("M-60,0 H40", "none", "#8fd0ec", 13) + pt("M40,0 H84", "none", O, 5), 1500 - 108 * 2.45, 1330 - 252 * 2.45, .8, -40)
-    s += tag(745, 1020, 1.15)
     return s + bubble(1480, 210, 560, 130, 1500, 420, ["Xong rồi anh ạ!"], 62, ease((t - 1.5) / .3), c="#1f8a8a") + bubble(330, 190, 520, 130, 500, 400, ["Ơ… xong rồi á?"], 58, ease((t - 2.6) / .3))
 # Hiến máu 4: người hùng
 def b_hm4(): return defs([(0, "#ffd86b"), (1, "#ff9a5c")]) + rc(0, 0, W, H, "url(#g0)", 0, None) + "".join(F(f"M960,620 L{960+1500*math.cos(a):.0f},{620+1500*math.sin(a):.0f} L{960+1500*math.cos(a+.13):.0f},{620+1500*math.sin(a+.13):.0f} Z", "#fff3c0", .75) for a in [i * .262 for i in range(24)]) + F("M0,900 H1920 V1080 H0Z", "#d9704a")
@@ -774,12 +772,6 @@ def f_cloud(t, u):
     s += F("M420,1090 Q560,900 760,850 Q960,800 1180,850 Q1400,910 1540,1090 Z", "#6a9a4e") + limb([(960, 850), (960, 330)], 11, "#8a5a3c") + pt(f"M966,340 Q1050,{318+S(t,1,14):.0f} 1150,350 Q1060,{384+S(t,1,14):.0f} 966,440 Z", "#d8343f") + heart(1040, 384, .5, "#ffd25a")
     for i, (w, x, y) in enumerate([(BB, 640, 1010), (JER, 800, 985), (SONW | dict(badge=False), 960, 975), (DV, 1120, 985), (BALD, 1285, 1010)]): s += P(w, x, y - 14 * beat(t, i), 1.05, mood="happy", arms=((-108, -300 + S(t + i * .12, 1.6, 12)), (108, -300 - S(t + i * .12, 1.6, 12))))
     return s + cloud(180 + t * 20, 1010, 1.7, "#fffaf0", "#ffe0d0") + cloud(1760 - t * 20, 1020, 1.8, "#fffaf0", "#ffe0d0")
-# Cả phòng nâng cúp (hình cuối phim)
-def b_cup(): return defs([(0, "#ffd86b"), (1, "#ff9f6b")]) + rc(0, 0, W, H, "url(#g0)", 0, None) + "".join(F(f"M960,560 L{960+1500*math.cos(a):.0f},{560+1500*math.sin(a):.0f} L{960+1500*math.cos(a+.13):.0f},{560+1500*math.sin(a+.13):.0f} Z", "#fff3c0", .7) for a in [i * .262 for i in range(24)]) + F("M0,880 H1920 V1080 H0Z", "#8a5ac0")
-def f_cup(t, u):
-    s = "".join(P(w, 170 + i * 226, 940 - 24 * beat(t, i), 1.2, mood="happy", arms=((-100, -300), (100, -300)), badge=False) for i, w in enumerate([TEAM[1], TANK | dict(sleeve="short", shorts=None), TEAM[4], TEAM[2], WHT, JER | dict(stripes=None, top="#3f8fc7"), TEAM[3], TEAM[5]]))
-    s += "".join(P(w, x, 1060 - 18 * beat(t, i + 1), 1.5, mood="happy", arms=a) for i, (w, x, a) in enumerate([(BB, 480, ((-60, -112), (90, -300))), (HERO, 760, ((-60, -112), (100, -300))), (SONW, 1150, ((-100, -300), (60, -112))), (DV, 1440, ((-90, -300), (60, -112)))]))
-    return s + g(cup(), 955, 520 - 24 * beat(t), 3.0, S(t, .8, 5)) + scene_title(960, 190, "CẢM ƠN MỌI NGƯỜI!", "#d8343f", 112, t) + robot(1800, 1050, .85, t, "happy", ((-120, -260 + S(t, 1.6, 18)), (120, -260 - S(t, 1.6, 18)))) + goat(110, 1050, 1.2, S(t, 1.6, 5)) + confetti(t)
 # ===== Đường về =====
 def b_cal(): return room("#f3e3c4", "#a9764f", 880) + window(120, 130, 520, 420, bush(91, 120, 640, 500, 50, ["#f7a8bb", "#f48fa9", "#fbd9e0"], 26))
 def f_cal(t, u):
@@ -915,7 +907,7 @@ b_d1, b_d2, b_d3, b_d4 = b_d("#c3b2ea", "#f7b9c6", 1), b_d("#7cc8e0", "#ffe3a0",
 def f_d1(t, u): return dance(AD, 1000, 1.45, t, 0) + scene_title(960, 200, "HỘI ÁO DÀI", "#8a4ac0", 120, t) + petals(t, 301, 26)
 def f_d2(t, u): return turbine(180, 900, 1.0, t * 90) + turbine(1740, 900, 1.0, t * 90 + 30) + dance([JER, NAVY, TRIP, TANK, CAPG, BALD, BIG], 1010, 1.42, t, 1) + scene_title(960, 200, "HỘI MÊ PHƯỢT", "#1f7a9a", 120, t) + confetti(t, 24)
 def f_d3(t, u): return dance([dict(hair="short", hc="#1f1b1c", top="#2f2d38", collar="#e6ecf6", glasses=True), dict(hair="bun", hc="#241f1f", top="#f3d2c0", dots="#e58a7a", sleeve="short", skin="#f8d3b0"), SONW, dict(hair="short", hc="#241f1f", top="#d9c09a", sleeve="short", glasses=True), dict(hair="bun", hc="#241f1f", top="#dfe6f3", dots="#8fa6d6", sleeve="short", skin="#f8d3b0")], 960, 1.4, t, 3) + "".join(crab(180 + i * 312 + 26 * S(t, .8), 1010 - 30 * beat(t, i), 1.0, t * 2, i) for i in range(6)) + scene_title(960, 200, "HỘI ĂN CUA", "#c93328", 120, t)
-def f_d4(t, u): return "".join(drop(200 + i * 304, 340 - 50 * beat(t, i), 1.2, True, S(t + i * .3, .8, 12)) for i in range(6)) + dance([CAPM, NURSE, HERO, NURSE | dict(hair="bun"), LS(hair="spike", hc="#241f1f")], 1020, 1.55, t, 2) + tag(960, 1046, .9) + scene_title(960, 200, "HỘI GIỌT HỒNG", "#c93328", 120, t)
+def f_d4(t, u): return "".join(drop(200 + i * 304, 340 - 50 * beat(t, i), 1.2, True, S(t + i * .3, .8, 12)) for i in range(6)) + dance([CAPM, NURSE, HERO, NURSE | dict(hair="bun"), LS(hair="spike", hc="#241f1f")], 1020, 1.55, t, 2) + scene_title(960, 200, "HỘI GIỌT HỒNG", "#c93328", 120, t)
 # ===== Ảnh kỷ niệm ghép thành mái nhà =====
 MEMO = [4, 5, 9, 13, 22, 23, 24, 25, 27, 29, 30, 34, 36, 41, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 58, 60, 62, 63, 70, 72, 74]
 @functools.lru_cache(None)
@@ -955,60 +947,31 @@ def f_fin(t, u):
     s += (fireworks(t - 5, 5, 21, 330) if t > 5 else "") + g(T(0, 0, 170, "#d8342b", "ĐI ĐỂ TRỞ VỀ", "#fff6dc", 28, wt=900), 960, 210, .8 + .2 * ease(t / .4))
     s += (scene_title(960, 312, "Đi qua một năm, trở về yêu thương.", "#a8482f", 60, t - 1.6) if t > 1.6 else "") + (scene_title(960, 402, TEN["phong"], "#6a3fa0", 66, t - 3.6) if t > 3.6 else "") + (scene_title(960, 470, "Tổng kết 2026 | Chào xuân 2027", "#4a2a1a", 44, t - 4.6) if t > 4.6 else "")
     return s + petals(t, 313, 34, 1.2)
-# ===== After credit =====
-def robot(x, y, k, t, mood="happy", arms=((-120, -120), (120, -120)), tilt=0, extra=""):
-    b = 6 * beat(t); s = el(0, 4, 110, 16, "#000", None, 0, 'opacity=".3"')
-    s += limb([(-34, -50), (-38, -10)], 24, "#8d98a0") + limb([(34, -50), (38, -10)], 24, "#8d98a0") + el(-44, -6, 32, 14, "#5a5f70") + el(44, -6, 32, 14, "#5a5f70") + rc(-78, -190, 156, 142, "#8a6fd0", 34) + rc(-44, -156, 88, 56, "#fffaf0", 12, O, 4) + heart(0, -128, .36, "#f0707e")
-    h = limb([(0, -350), (0, -400)], 8, "#8d98a0") + el(0, -410, 16, 16, "#ffc65c" if beat(t) > .5 else "#f0707e") + rc(-118, -356, 236, 164, "#a98be0", 44) + rc(-94, -334, 188, 118, "#2a2350", 28, O, 4) + rc(-136, -304, 24, 60, "#ffc65c", 8) + rc(112, -304, 24, 60, "#ffc65c", 8)
-    if mood == "happy": h += pt("M-62,-268 Q-44,-296 -26,-268 M26,-268 Q44,-296 62,-268", "none", "#8ff0e0", 9) + pt("M-24,-246 Q0,-226 24,-246", "none", "#8ff0e0", 7)
-    elif mood == "wow": h += el(-42, -278, 19, 21, "#8ff0e0", None) + el(42, -278, 19, 21, "#8ff0e0", None) + el(0, -240, 11, 12, "#8ff0e0", None)
-    elif mood == "dizzy": h += pt("M-60,-294 l30,30 m0,-30 l-30,30 M30,-294 l30,30 m0,-30 l-30,30", "none", "#8ff0e0", 8) + pt("M-24,-238 q8,-10 16,0 q8,10 16,0 q8,-10 16,0", "none", "#8ff0e0", 6)
-    else: h += el(-42, -274, 15, 18, "#8ff0e0", None) + el(42, -274, 15, 18, "#8ff0e0", None) + pt("M-20,-240 H20", "none", "#8ff0e0", 7)
-    s += f'<g transform="translate(0,{-b:.1f}) rotate({tilt} 0 -200)">{h}{extra}</g>'
-    for sx, a in zip((-1, 1), arms): e = ik((sx * 78, -160), a, 74, 74, 1 if sx < 0 else -1); s += limb([(sx * 78, -160), e, a], 22, "#8d98a0") + el(a[0], a[1], 19, 19, "#ffc65c")
-    return g(s, x, y, k)
+# ===== Lời kết =====
 def b_cr(): return defs([(0, "#1f1a44"), (1, "#4a2f6e")]) + rc(0, 0, W, H, "url(#g0)", 0, None) + glow(480, 620, 560, "#8a6fd0", .8) + rc(0, 0, W, 74, "#120f2a", 0, None) + rc(0, 1006, W, 74, "#120f2a", 0, None)
 def film(t): return "".join(rc((i * 96 - t * 120) % 2016 - 90, y, 52, 38, "#fff4dc", 8, None) for i in range(21) for y in (18, 1024))
-def cred(n, role, quip, gag, t, who="Claude Code"):
-    k = ease(t / .22); s = film(t) + gag
-    s += f'<g transform="translate({(1-k)*260:.0f},0)" opacity="{k:.2f}">' + T(1000, 330, 40, "#b9a6e8", f"{n:02d} / 10", anchor="start", wt=700) + T(996, 440, 84, "#fffaf0", role, anchor="start", wt=900) + T(1000, 560, 66, "#ffc65c", who, anchor="start", wt=900) + "</g>"
-    return s + "".join(f'<g opacity="{ease((t-.45-i*.12)/.25):.2f}">' + T(1000, 660 + i * 58, 42, "#e6dcff", q, anchor="start", wt=600) + "</g>" for i, q in enumerate(quip))
 def f_c0(t, u):
     s = film(t) + "".join(P(w, 250 + i * 236, 1130 - 60 * ease((t - .3 - i * .06) / .3) - 16 * beat(t, i), 1.3, mood="happy", shadow=False, arms=((-100, -296 + S(t + i * .1, 1.6, 12)), (100, -296 - S(t + i * .1, 1.6, 12)))) for i, w in enumerate([BB, TEAM[0], TEAM[4], SONW, DV, HERO, TEAM[2]]))
     s += rc(-10, 1006, 1940, 84, "#120f2a", 0, None) + "".join(rc((i * 96 - t * 120) % 2016 - 90, 1024, 52, 38, "#fff4dc", 8, None) for i in range(21))
     s += g(el(0, -40, 62, 62, "#ffe08a") + rc(-28, 14, 56, 40, "#b9c4ca", 8) + "".join(limb([(math.cos(a) * 82, -40 + math.sin(a) * 82), (math.cos(a) * 112, -40 + math.sin(a) * 112)], 8, "#ffc65c") for a in [math.pi + i * math.pi / 5 for i in range(6)]), 960, 230, 1 + .08 * beat(t))
-    s += f'<g opacity="{1-ease((t-2.6)/.2):.2f}">' + T(960, 380, 56, "#b9a6e8", "Idea by", wt=700) + T(960, 510, 140, "#ffc65c", TEN["y_tuong"], "#3a2470", 20, wt=900) + "</g>"
-    return s + (f'<g opacity="{ease((t-2.7)/.25):.2f}">' + T(960, 400, 62, "#fffaf0", "Còn ê-kíp làm phim?", wt=800) + "</g>" if t > 2.6 else "") + (scene_title(960, 520, "2 người và 1 robot!", "#6a3fa0", 92, t - 3.4) if t > 3.4 else "") + (robot(1690, 590, .85, t, "wow", ((-110, -270), (110, -270))) if t > 3.4 else "")
-def reel(x, y, k, a): return g(el(0, 0, 100, 100, "#cfd4d8", O, 7) + "".join(el(58 * math.cos(a + i * 1.2566), 58 * math.sin(a + i * 1.2566), 24, 24, "#2a2350") for i in range(5)) + el(0, 0, 13, 13, "#2a2350"), x, y, k)
-def f_h1(t, u):
-    s = limb([(560, 900), (420, 985)], 12, "#5a5f70") + limb([(600, 900), (740, 985)], 12, "#5a5f70") + limb([(580, 880), (580, 985)], 12, "#5a5f70") + reel(500, 540, 1.0, t * 3) + reel(690, 560, .85, t * 3) + rc(440, 640, 290, 200, "#6a3fa0", 20) + pt("M730,690 L820,650 V830 L730,790 Z", "#8a6fd0") + rc(470, 670, 130, 60, "#ffc65c", 8) + T(535, 714, 34, "#4a2a1a", "2027", wt=900)
-    return cred(1, "Nhà sản xuất", ["Chốt phim gọn trong", "ba chữ: “ok hay đó”"], s + robot(230, 980, 1.0, t, "happy", ((-110, -120), (120, -250 + S(t, 1.6, 14)))) + "".join(star(330 + i * 110, 300 + (i % 2) * 70, 18 + 12 * beat(t, i), "#ffd25a") for i in range(5)), t, TEN["san_xuat"])
-def f_h2(t, u):
-    q = beat(t * 2); s = rc(300, 760, 420, 170, "#c93f5a", 26) + rc(340, 720, 340, 60, "#8a2f45", 14) + g(rc(-120, -230, 240, 240, "#fffaf0", 6) + "".join(rc(-96, -206 + j * 30, (190 - (j % 3) * 40) * min(1, max(0, t * 2.2 - j * .7)), 12, "#8a6fd0", 5, None) for j in range(6)), 510 + 8 * S(t, 3.2), 720) + "".join(el(350 + (i % 8) * 46, 812 + (i // 8) * 44 + (7 * q if i % 3 == int(t * 6) % 3 else 0), 17, 14, "#fffaf0") for i in range(16)) + rc(200, 930, 640, 26, "#a9794f", 6)
-    s += g(rc(-34, -76, 68, 76, "#ffc65c", 9) + pt("M34,-60 q34,14 0,42", "none") + puff(0, -104 + S(t, .8, 6), 18, .6), 790, 930) + "".join(g(rc(-50, -64, 100, 128, "#fffaf0", 5) + heart(0, 0, .5), 170 + i * 330, 330 - (t * 130 + i * 70) % 170, .8, 16 * S(t + i, .8)) for i in range(3))
-    return cred(2, "Biên kịch", ["Viết cho cả phòng cười,", "rồi rưng rưng ở phút thứ ba"], s, t, TEN["bien_kich"])
-def f_h3(t, u):
-    s = limb([(420, 960), (690, 660)], 17, "#a9794f") + limb([(690, 960), (420, 660)], 17, "#a9794f") + rc(390, 640, 330, 34, "#2a2350", 6) + limb([(410, 660), (410, 440)], 15, "#a9794f") + limb([(700, 660), (700, 440)], 15, "#a9794f") + rc(396, 420, 318, 100, "#2a2350", 8) + T(555, 488, 50, "#ffc65c", "ĐẠO DIỄN", wt=900)
-    c = 24 * (1 - beat(t)); s += g(rc(-120, -20, 240, 150, "#2d2730", 8) + T(0, 76, 40, "#fffaf0", "CẢNH 102") + f'<g transform="rotate({-c:.1f} -118 -24)">' + rc(-120, -66, 240, 42, "#fffaf0", 5) + "".join(pt(f"M{-96+i*60},-66 h30 l-18,42 h-30 Z", "#2d2730", None) for i in range(4)) + "</g>", 555, 270) + g(pt("M0,-16 L100,-58 V58 L0,16 Z", "#e0504a") + rc(-34, -18, 38, 36, "#fffaf0", 6), 560, 610, .9, -8)
-    return cred(3, "Đạo diễn", ["Hô “diễn” một tiếng", "là robot chạy liền"], s + robot(200 + 30 * S(t, .8), 985, .95, t, "wow", ((-120, -240), (120, -240)), 6 * S(t, 1.6)) + "".join(pt(f"M{90-i*22},{900+i*24} h-46", "none", "#fffaf0", 7) for i in range(3)), t, TEN["dao_dien"])
-def f_c2(t, u): q = 1.15 + .5 * abs(math.sin(t / .625 * math.pi / 2)); return cred(4, "Thiết kế nhân vật", ["Ai cũng được bơm đầu to", "cho công bằng"], P(SONW, 620, 960, 1.5, hs=q, mood="scared" if q > 1.45 else "happy", arms=((-60, -112), (60, -112))) + pt("M250,850 Q360,960 480,820 Q520,700 560,640", "none", O, 18) + pt("M250,850 Q360,960 480,820 Q520,700 560,640", "none", "#e0504a", 9) + robot(250, 960, 1.05, t, "happy", ((-60, -230 + 60 * beat(t)), (60, -230 + 60 * beat(t)))) + rc(210, 850, 80, 110, "#8d98a0", 10), t)
-def f_c3(t, u): return cred(5, "Vẽ bối cảnh", ["Quét hàng nghìn nét cọ,", "áo vẫn không dính sơn"], rc(420, 250, 420, 480, "#fffaf0", 8, O, 10) + F("M440,560 Q560,420 640,520 T820,480 V710 H440Z", "#86bd59") + el(720, 350, 46, 46, "#ffc65c", None) + "".join(el(120 + (i * 173) % 760, 180 + (i * 97) % 700, 26 + i % 3 * 12, 22 + i % 3 * 10, ["#e0504a", "#5aa9e0", "#f2bd4a", "#6faa5a", "#e0709a"][i % 5], None) for i in range(int(4 + t * 6))) + robot(330, 960, 1.25, t, "happy", ((-110, -120), (150, -300 + S(t, 1.6, 46)))) + g(limb([(0, 0), (56, -70)], 12, "#a9794f") + pt("M46,-64 L92,-112 L76,-44 Z", "#e0504a"), 330 + 150 * 1.25, 960 + (-300 + S(t, 1.6, 46)) * 1.25), t)
-def f_c4(t, u):
-    a = S(t, .8); return cred(6, "Diễn hoạt", ["Cả phòng nhảy đúng nhịp", "mà chưa ai phải đi tập"], robot(480, 560, 1.0, t, "happy", ((-140, -190 + 40 * a), (140, -190 - 40 * a))) + "".join(pt(f"M{480+sx*140},{370+sx*-40*a:.0f} L{x+d},{730-30*beat(t,i)+e:.0f}", "none", "#fffaf0", 3) for sx, x, i in ((-1, 280, 0), (1, 690, 1)) for d, e in ((-130, -60 + 40 * a), (0, -90), (130, -60 - 40 * a))) + "".join(P(w, x, 985 - 30 * beat(t, i), 1.2, mood="happy", tilt=8 * a, arms=((-106, -290 + 40 * a), (106, -290 - 40 * a))) for w, x, i in ((BALD, 280, 0), (WHT, 690, 1))), t)
-def f_c6(t, u):
-    m = int(t / .8334) % 3; wig = [el(0, -400, 46, 40, "#4a3a35") + pt("M-122,-300 C-130,-392 130,-392 122,-300 Q60,-350 0,-352 Q-60,-350 -122,-300 Z", "#4a3a35"), pt("M-120,-316 C-126,-392 126,-392 120,-316 Q60,-344 0,-346 Q-60,-344 -120,-316 Z", "#9a9794") + pt("M-44,-236 Q-20,-262 0,-248 Q20,-262 44,-236 Q0,-226 -44,-236 Z", "#8b8784"), pt("M-120,-316 C-126,-400 126,-400 120,-316 Q40,-350 -40,-340 Z", "#2b2220")][m]
-    return cred(7, "Lồng tiếng", ["Một mình đóng cả bố, cả mẹ,", "cả người dẫn chuyện"], robot(460, 960, 1.4, t, "ok" if m == 2 else "happy", ((-110, -120), (90, -170)), 0, wig) + g(limb([(0, 0), (0, 300)], 10, "#8d98a0") + rc(-34, -80, 68, 100, "#5a5f70", 34) + pt("M-30,-50 H30 M-30,-30 H30 M-30,-10 H30", "none", "#b9c4ca", 4), 700, 660, 1.0) + bubble(620, 250, 560, 100, 540, 420, [["Con ơi!", "Về nhà thôi!", "Có những chuyến đi…"][m]], 38, 1), t)
-def f_c7(t, u): return cred(8, "Tiếng động", ["Tự hú còi tàu,", "tự hót tiếng chim"], robot(400, 960, 1.35, t, "wow", ((-110, -120), (100, -236))) + g(rc(-10, -18, 90, 36, "#ffc65c", 8) + rc(18, -44, 22, 30, "#ffc65c", 4), 560, 640, 1.0, -10) + "".join(puff(690 + i * 60, 610 - i * 34 - S(t + i, 2, 6), 26 + i * 12, .85) for i in range(3)) + T(760, 420, 80, "#ffc65c", "TU TU!", "#3a2470", 14, wt=900) + "".join(g(el(0, 0, 30, 24, c) + pt("M26,-4 L48,2 L26,10 Z", "#f29a2e") + el(12, -8, 5, 6, "#2d2730", None) + pt(f"M-10,-2 q-20,{-26*beat(t*2,i)-6:.0f} -38,-6 q14,16 34,14 Z", c), 300 + i * 100, 372 - 26 * beat(t, i), 1.0) for i, c in enumerate(["#5aa9e0", "#f0707e", "#ffd25a"])), t)
-def f_c9(t, u):
-    q = beat(t); return cred(9, "Dựng phim", ["Cắt đúng phách,", "không cắt trúng ai"], g("".join(rc(-420 + i * 150 + (40 * (1 if i > 2 else -1)) * q, -56, 140, 112, "#2d2730", 4) + rc(-404 + i * 150 + (40 * (1 if i > 2 else -1)) * q, -34, 108, 68, ["#f7a8bb", "#8fd0ec", "#ffd25a", "#6faa5a", "#b48ad0", "#ef8468"][i], 4, O, 3) for i in range(6)), 480, 420, .9, -4) + robot(480, 980, 1.3, t, "happy", ((-46, -330), (46, -330))) + g("".join(f'<g transform="rotate({sx*(8+22*q):.1f})">' + pt(f"M{-10*sx},0 L{sx*4},-200 L{14*sx},0 Z", "#cfd4d8") + el(sx * 26, 46, 30, 36, "none", "#e0504a", 14) + "</g>" for sx in (-1, 1)), 480, 520, 1.0), t)
-def f_c10(t, u):
-    s = f'<clipPath id="qa"><rect x="60" y="150" width="860" height="400" rx="20"/></clipPath><g clip-path="url(#qa)">' + rc(60, 150, 860, 400, "#a6cb62", 0, None) + rc(60, 150, 860, 230, "#a9d8dc", 0, None) + P(SON, 560, 545, .95, mood="scared") + g(train(0, 0, .75, t * 14, 3), 420 + t * 190, 470) + "</g>" + rc(60, 150, 860, 400, "none", 20, "#fffaf0", 10)
-    return cred(10, "Soát lỗi", ["Phát hiện tàu chạy xuyên", "qua người. Đã sửa!"], s + robot(330, 975, 1.1, t, "wow", ((-110, -120), (130, -280))) + g(limb([(0, 0), (-40, 80)], 15, "#a9643f") + el(24, -50, 66, 66, "#cfeef6", O, 11, 'fill-opacity=".55"'), 330 + 130 * 1.1, 975 - 290 * 1.1, 1.05) + (g(rc(-90, -40, 180, 80, "#2f9e68", 14) + T(0, 22, 56, "#fff", "ĐÃ SỬA", wt=900).replace('font-size="56"', 'font-size="42"'), 760, 520, ease((t - 1.3) / .25), -8) if t > 1.3 else ""), t)
-def b_end(): return b_hm3()
-def f_end(t, u):
-    s = rc(230, 200, 760, 1000, "#3b3a44", 90) + P(HERO, 610, 1420, 2.9, legs=False, mood="wow" if False else ("scared" if t < 1.4 else "happy"), look=.4, tilt=3, arms=((-66, -120), (60, -112))) + tag(600, 1024, 1.0) + P(NURSE, 1330, 1350, 2.5, legs=False, look=-.6, mood="happy", arms=((-60, -112), (100, -290 + S(t, 1.6, 12)))) + robot(1760, 780, .95, t, "happy", ((-120, -260 + S(t, 1.6, 20)), (110, -120)))
-    s += bubble(420, 170, 560, 130, 520, 400, ["Ơ… hết rồi á?"], 64, ease((t - .15) / .25)) + bubble(1240, 200, 560, 130, 1290, 420, ["Hết rồi anh ạ!"], 62, ease((t - 1.2) / .25), c="#1f8a8a")
-    return s + (g(rc(-740, -70, 1480, 140, "#fffaf0", 34, "#d8343f", 8) + T(0, 26, 74, "#d8343f", "HẸN GẶP LẠI! CHÚC MỪNG NĂM MỚI 2027", wt=900).replace('font-size="74"', 'font-size="62"'), 960, 890, ease((t - 2.1) / .3)) + confetti(t, 40) if t > 2.1 else "")
+    return s + T(960, 380, 56, "#b9a6e8", "Idea by", wt=700) + g(T(0, 0, 140, "#ffc65c", TEN["y_tuong"], "#3a2470", 20, wt=900), 960, 510, .8 + .2 * ease(t / .3))
+# Ảnh thật của phòng: hình chibi hiện trước, rồi nét cọ quét ra ảnh thật (xem anh_that.py)
+def khung_anh(t, dau, chu, seed, y=84):
+    """Cành đào ở góc, cánh hoa bay và dải chữ, nằm đè lên ảnh thật."""
+    s = g(branch(seed, [(-70, 70), (150, 60), (330, 20)], 18, 20, (22, 36), .9, 46), 0, 0, 1, S(t, .3, .6)) + g(branch(seed + 7, [(1990, 1010), (1800, 1050), (1620, 1075)], 18, 18, (22, 36), .9, 40), 0, 0, 1, S(t, .3, .5)) + petals(t, seed, 14)
+    k = ease((t - dau) / .3)
+    return s + (g(rc(-len(chu) * 17 - 50, -46, len(chu) * 34 + 100, 92, "#fffaf0", 30, "#d8573d", 6) + T(0, 19, 54, "#c93328", chu, wt=900), 960, y, k) if k > 0 else "")
+def k_ao_dai(t, u): return khung_anh(t, 2.3, "Những đoá hoa của phòng", 321, 1010)
+def k_chuyen_di(t, u): return khung_anh(t, 2.3, "Những chuyến đi", 341)
+def k_lop_hoc(t, u): return khung_anh(t, 2.3, "Những ngày cùng học, cùng làm", 361)
+def k_tap_the(t, u):
+    s = g(branch(381, [(-70, 90), (150, 80), (330, 40)], 18, 20, (22, 36), .9, 46), 0, 0, 1, S(t, .3, .6)) + g(branch(388, [(1990, 90), (1770, 80), (1590, 40)], 18, 20, (22, 36), .9, 46), 0, 0, 1, S(t, .3, -.6)) + petals(t, 382, 20)
+    s += (fireworks(t - 5, 5, 31, 250) if 5 < t < 17 else "")
+    if t > 5: s += g(T(0, 0, 118, "#d8342b", "CHÚC MỪNG NĂM MỚI 2027", "#fff6dc", 26, wt=900), 960, 176, (.8 + .2 * ease((t - 5) / .35)) * (1 + .012 * S(t, .8)))
+    dong = [(7.5, 905, 60, "#6a3fa0", TEN["phong"] + " KÍNH CHÚC"), (8.75, 972, 50, "#a8482f", "An khang thịnh vượng, vạn sự như ý"), (10, 1034, 50, "#a8482f", "Đi thật xa, và luôn có nơi để trở về")]
+    if t < 15: s += "".join(scene_title(960, y, chu, c, z, t - d) for d, y, z, c, chu in dong if t > d)
+    else: s += scene_title(960, 980, "CẢM ƠN MỌI NGƯỜI!", "#d8342b", 104, t - 15) + confetti(t, 50)
+    return s
 
 A0, B0, C0 = 30.0, 175.0, 195.603
 def _add(t0, step, items):
@@ -1018,7 +981,7 @@ def _add(t0, step, items):
 def _timeline():
     n = _add(A0, 2.5, [(1, b21, f21, 1, 1.04, "Trên tàu, nhìn ra cửa sổ"), (1, b22, f22, 1, 1.05, "Cổng thành gạch đỏ Quảng Bình"), (1, b23, f23, 1, 1.05, "Động Phong Nha"), (1, b_fall, f_fall, 1, 1.05, "Tắm thác"), (1, b24, f24, 1.03, 1, "Cồn cát, điện gió"), (1, b25, f25, 1, 1.05, "Tạo dáng dưới cối gió"), (1, b_river, f_river, 1, 1.05, "Chợ nổi miền Tây"), (1, b_camp, f_camp, 1, 1.05, "Cắm trại ngắm sao"),
      (1, b29, f29, 1, 1.04, "9:57, chợp mắt một chút"), (1, b30, f30, 1, 1.03, "Lớp học của phòng"), (1, b_srv, f_bug, 1, 1.03, "Cả nhóm diệt bug lúc 2 giờ sáng"), (1, b31, f31, 1, 1.04, "Sân khấu công nghệ"), (1, b_lib, f_lib, 1, 1.05, "Hai cô gái ở thư viện"), (1, b_live, f_live, 1, 1.02, "Phóng dự án lên sóng"), (2, b_hm, f_hm1, 1, 1.08, TEN["hien_mau"] + " hiến máu: hồi hộp"),
-     (2, b_hm2, f_hm2, 1, 1.03, TEN["hien_mau"] + ": ống tiêm khổng lồ"), (2, b_hm3, f_hm3, 1, 1.05, TEN["hien_mau"] + ": ơ, xong rồi á?"), (2, b_hm4, f_hm4, 1, 1.04, TEN["hien_mau"] + ": anh hùng giọt hồng"), (1, b_party, f_party, 1, 1.04, "Hoa và bánh chúc mừng"), (1, b_pan, f_pan, 1, 1.04, "Bánh dâu ở pantry"), (1, b_crab, f_crab, 1, 1.04, "Tiệc cua cả phòng"), (1, b27, f27, 1, 1.05, "Đêm gala của phòng"), (2, b28, f28, 1, 1.06, "Hoàng hôn, nhớ nhà"), (2, b_win, f_win, 1, 1.05, "Đoàn tàu ngang cửa sổ"), (1, b_rain, f_rain, 1, 1.05, "Phố mưa"), (1, b_moon, f_moon, 1, 1.04, "Cùng một vầng trăng"),
+     (2, b_hm2, f_hm2, 1, 1.03, "Hiến máu: ống tiêm khổng lồ"), (2, b_hm3, f_hm3, 1, 1.05, "Hiến máu: ơ, xong rồi á?"), (2, b_hm4, f_hm4, 1, 1.04, TEN["hien_mau"] + ": anh hùng giọt hồng"), (1, b_party, f_party, 1, 1.04, "Hoa và bánh chúc mừng"), (1, b_pan, f_pan, 1, 1.04, "Bánh dâu ở pantry"), (1, b_crab, f_crab, 1, 1.04, "Tiệc cua cả phòng"), (1, b27, f27, 1, 1.05, "Đêm gala của phòng"), (2, b28, f28, 1, 1.06, "Hoàng hôn, nhớ nhà"), (2, b_win, f_win, 1, 1.05, "Đoàn tàu ngang cửa sổ"), (1, b_rain, f_rain, 1, 1.05, "Phố mưa"), (1, b_moon, f_moon, 1, 1.04, "Cùng một vầng trăng"),
      (1, b_lotus, f_lotus, 1, 1.05, "Hồ sen và bé mèo"), (1, b_vil, f_vil, 1, 1.05, "Dạo đường làng"), (1, b_foot, f_foot, 1, 1.03, "Đá bóng bãi biển"), (1, b26, f26, 1.04, 1, "Bóng đổ trên đường"), (1, b_fish, f_fish, 1, 1.04, "Quay thuyền thúng"), (1, b_high, f_high, 1, 1.05, "Chợ vùng cao mùa hoa"), (1, b_harv, f_harv, 1, 1.05, "Mùa gặt lúa chín"), (1, b_hoian, f_hoian, 1, 1.05, "Phố đèn lồng"),
      (1, b_row, f_row, 1, 1.03, "Đua thuyền về đích KPI"), (1, b_bb, f_bb, 1, 1.03, "Đẩy tảng đá điểm nghẽn"), (2, b_card, f_bbc, 1, 1.02, "Giải Bền bỉ vượt khó"), (1, b_dv, f_dv, 1, 1.04, "Sáu tay lo mọi việc"), (2, b_card, f_dvc, 1, 1.02, "Giải Dịch vụ hoàn hảo"), (1, b_cloud, f_cloud, 1, 1.05, "Săn mây trên đỉnh núi"),
      (1, b32, f32, 1, 1.05, "Quà Tết, hẹn ngày về"), (1, b_cal, f_cal, 1, 1.03, "Bóc lịch đón Tết"), (2, b_ph, f_ph, 1, 1.04, "Tin nhắn của mẹ"), (1, b_fm, f_fm, 1, 1.05, "Chợ hoa ngày Tết"), (1, b_pack, f_pack, 1, 1.03, "Tắt máy, về quê"), (1, b_leave, f_leave, 1, 1.03, "Đồng nghiệp tiễn về"), (1, b_moto, f_moto, 1, 1.02, "Phố xe chở đào, chở quất"), (1, b_board, f_board, 1, 1.03, "Lên tàu về quê"), (1, b21, f21, 1.02, 1.07, "Ngồi tàu ngắm quê")])
@@ -1026,8 +989,9 @@ def _timeline():
     n = _add(B0, (C0 - B0) / 8, [(3, b_pano, f_pano, 1, 1.05, "Tàu qua cánh đồng xuân"), (2, b_ga, f_ga, 1, 1.05, "Tàu vào ga, bố mẹ chờ"), (1, b_step, f_step, 1, 1.04, "Con bước xuống tàu"), (1, b_par, f_par, 1, 1.05, "Mẹ vẫy tay, bố mỉm cười"), (1, b_par, f_sonc, 1, 1.05, "Con nhìn thấy bố mẹ")]); assert n == 8
     n = _add(C0, 2.5, [(1, b_run, f_run, 1, 1.03, "Chạy đến bên nhau"), (3, b_hug, f_hug, 1.28, 1, "Cái ôm đoàn viên"), (2, b_home, f_home, 1, 1.05, "Cùng về trên đường quê"), (1, b_chung, f_chung, 1, 1.05, "Nồi bánh chưng đêm Tết"), (2, b_meal, f_meal, 1, 1.05, "Mâm cơm Tết"), (1, b_fire, f_fire, 1, 1.04, "Giao thừa"), (1, b_lion, f_lion, 1, 1.03, "Múa lân đầu làng"), (2, b_ph2, f_ph2, 1, 1, "Nhớ về đồng đội"),
      (1, b_d1, f_d1, 1, 1.03, "Hội áo dài"), (1, b_d2, f_d2, 1, 1.03, "Hội mê phượt"), (1, b_d3, f_d3, 1, 1.03, "Hội ăn cua"), (1, b_d4, f_d4, 1, 1.03, "Hội giọt hồng"), (3, b_pol, f_pol, 1, 1.03, "Năm 2026 của chúng mình"), (3, b_mai, f_mai, 1, 1.02, "Một mái nhà chung"), (4, b_fin, f_fin, 1.06, 1, "Ảnh tập thể mùa xuân"),
-     (2, b_cr, f_c0, 1, 1, "Idea by " + TEN["y_tuong"])] + [(1, b_cr, f, 1, 1, "After credit " + d) for f, d in ((f_h1, "1: Nhà sản xuất"), (f_h2, "2: Biên kịch"), (f_h3, "3: Đạo diễn"), (f_c2, "4: Nhân vật"), (f_c3, "5: Bối cảnh"), (f_c4, "6: Diễn hoạt"), (f_c6, "7: Lồng tiếng"), (f_c7, "8: Tiếng động"), (f_c9, "9: Dựng phim"), (f_c10, "10: Soát lỗi"))] + [(2, b_end, f_end, 1, 1.03, "Ơ… hết rồi á?")]); assert n == 41, n
-    SHOTS.append((round(C0 + 41 * 2.5, 3), 302.6, b_cup, f_cup, 1, 1.05, "", "Cảm ơn mọi người"))
+     (2, b_cr, f_c0, 1, 1, "Idea by " + TEN["y_tuong"]),
+     (2, b9, f9, 1, 1.05, "Ảnh thật: áo dài và hoa"), (2, b25, f25, 1, 1.05, "Ảnh thật: những chuyến đi"), (2, b30, f30, 1, 1.05, "Ảnh thật: lớp học của phòng")]); assert n == 35, n
+    SHOTS.append((round(C0 + 35 * 2.5, 3), 302.6, b31, f31, 1, 1.05, "", "Ảnh thật: cả phòng chúc mừng năm mới"))
 # (bắt đầu, kết thúc, nền, hình, zoom đầu, zoom cuối, lời dẫn, mô tả)
 C1 = "Có những chuyến đi… đưa ta đến những chân trời mới."; C2 = "Có những hành trình… giúp ta lớn lên từng ngày."
 C3 = "Nhưng dù đi xa đến đâu… quê nhà vẫn là nơi bắt đầu."; C4 = "Và gia đình… mãi là nơi ta muốn trở về."
@@ -1038,3 +1002,6 @@ SHOTS = [(0, 2, b1, f1, 1, 1.05, "", "Bình minh trên làng quê"), (2, 4, b2, 
  (22, 23.2, b14, f14, 1, 1.05, "", "Bàn tay mẹ trên vai con"), (23.2, 24.6, b15, f15, 1, 1.04, C4, "Con chào bố mẹ"), (24.6, 26, b16, f16, 1.04, 1, C4, "Kéo vali lên đường"), (26, 27, b17, f17, 1, 1.05, C4, "Con ngoái lại vẫy tay"), (27, 28, b18, f18, 1.04, 1, C4, "Bố mẹ đứng nhìn theo"),
  (28, 28.8, b19, f19, 1, 1.03, "", "Bánh tàu chuyển động"), (28.8, 30, b20, f20, 1, 1.03, "", "Tựa đề: Đi để trở về")]
 _timeline()
+
+# Cảnh có ảnh thật: số thứ tự trong SHOTS -> (tên ảnh trong 01_INPUT/HOAT_HINH, lớp chữ và hoa)
+ANH_THAT = {len(SHOTS) - 4 + i: cap for i, cap in enumerate((("ket-1-ao-dai", k_ao_dai), ("ket-2-chuyen-di", k_chuyen_di), ("ket-3-lop-hoc", k_lop_hoc), ("ket-4-tap-the", k_tap_the)))}

@@ -347,3 +347,18 @@ Reviewer B: PASS cây `0449712f35f85f3ac01bd69f9b4bc0b85f5af2d1`. Rà tĩnh, kh�
 - **NOT_VERIFIED:** chưa chạy trên Windows, kể cả `3-LAM-HOAT-HINH.cmd`. Chưa dựng liền một mạch đủ 102 cảnh bằng bản mã đã đóng gói (98 cảnh còn lại lấy từ bản mã gốc trước khi đóng gói). Âm thanh chỉ kiểm bằng máy, chưa có người nghe xác nhận. Chưa chiếu thử ở hội trường.
 - **Giới hạn:** mốc nhạc đo riêng cho một bản beat dài 220,8 giây. Mặc định vẽ một cảnh mỗi lần vì máy người dùng từng treo khi thiếu RAM (bản ghi 2026-12-28 22:07).
 - **Task tiếp theo:** người dùng chạy thử trên Windows; xác nhận kết quả bình chọn và sự đồng ý của người được nêu tên trước khi chiếu.
+
+## 2027-01-01: Chỉnh phim nền theo góp ý lần 2
+
+- Người dùng yêu cầu bốn điểm: lời dẫn chậm và trầm hơn, bỏ tiếng tàu ở đoạn đầu; bỏ hai câu thoại ở nhà ga; thay phần sau "Idea by" bằng ảnh thật của phòng và lời chúc năm mới; bảng tên trong đoạn hiến máu chỉ hiện ở cảnh đầu và cảnh cuối.
+- Phim còn 94 cảnh, vẫn dài 302,6 giây. Thêm `he-thong/hoat_hinh/anh_that.py`. Bốn ảnh thật nằm trong `01_INPUT/IMAGES` (git bỏ qua); thiếu ảnh thì cảnh đó dùng hình vẽ.
+- Tiếng tàu nhỏ ở đoạn nhà ga vẫn giữ. Giọng dẫn là giọng tạm, người dùng sẽ gửi giọng nam thay sau.
+- Đã chạy 9 test, đều đạt (Linux). Chưa chạy trên Windows. Chưa commit, chưa push.
+
+## 2027-01-02: Thay giọng nam và bỏ tiếng còi tàu
+
+- Người dùng gửi bản thu giọng nam 15 giây, đọc đủ bốn câu dẫn. Đã thay giọng AI, giữ nguyên tốc độ đọc, nghỉ 1 giây ở dấu ba chấm.
+- Tiếng còi tàu nằm trong 16,1 giây đầu của chính file beat (giây 12–28 của phim). Đã bỏ đoạn đó và kéo dài piano mở đầu. Bỏ cả hai tiếng còi nhỏ ở đoạn nhà ga.
+- Giọng dẫn và ảnh thật chuyển sang `01_INPUT/HOAT_HINH` (git bỏ qua) để công cụ ghép video không lấy nhầm.
+- Hình của phim không đổi. Chưa commit, chưa push.
+- Người dùng đồng ý cập nhật code: đưa hai lần chỉnh sửa (2027-01-01 và 2027-01-02) lên `quangna5-dev` rồi gộp vào `main`.

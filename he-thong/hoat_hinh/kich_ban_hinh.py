@@ -15,7 +15,7 @@ from .tai_nguyen import font_css
 PHAN = {0: "Mở đầu: lời dẫn và chia tay", 20: "Phiên khúc 1: khám phá miền đất mới", 28: "Đoạn dẫn 1: vượt thử thách",
         35: "Điệp khúc 1: kỷ niệm và nỗi nhớ", 46: "Phiên khúc 2: tiếp tục hành trình", 54: "Đoạn dẫn 2: thử thách và thành quả",
         60: "Điệp khúc 2: đường về nhà", 69: "Bridge: ga quê nhà", 74: "Điệp khúc cuối: đoàn viên",
-        82: "Kết mở rộng: một năm cùng nhau", 89: "After credit"}
+        82: "Kết mở rộng: một năm cùng nhau", 89: "Lời kết: ảnh thật của phòng"}
 CSS = """body{margin:0;background:#fbf1dc;color:#4a2a1a;font-family:Montserrat;padding:48px;width:2320px}h1{font-size:60px;margin:0;color:#c93328}
 .s{font-size:28px;margin:4px 0 0}h2{font-size:36px;margin:44px 0 18px;color:#6a3fa0;border-bottom:4px solid #e3cfa6;padding-bottom:8px}
 .g{display:grid;grid-template-columns:repeat(5,440px);gap:26px 30px}img{width:440px;border-radius:9px;display:block}
@@ -37,7 +37,7 @@ def ve_kich_ban(dich) -> None:
             raise AppError(f"Chưa có ảnh cảnh {i + 1}. Chạy lệnh 'anh' trước.")
         anh = cv2.resize(cv2.imdecode(np.fromfile(path, np.uint8), 1), (440, 248), interpolation=cv2.INTER_AREA)
         data = base64.b64encode(cv2.imencode(".jpg", anh, [cv2.IMWRITE_JPEG_QUALITY, 90])[1]).decode()
-        html += (f'<div><img src="data:image/jpeg;base64,{data}"><h3><b>{i + 1}</b>{mo_ta.replace("After credit ", "")}</h3>'
+        html += (f'<div><img src="data:image/jpeg;base64,{data}"><h3><b>{i + 1}</b>{mo_ta}</h3>'
                  f'<p class=t>{_gio(bat_dau)} – {_gio(ket_thuc)}</p>{f"<p>{loi}</p>" if loi else ""}</div>')
     with Trang() as trang:
         trang.page.set_viewport_size({"width": 2416, "height": 1000})
